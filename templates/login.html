@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+
+{% block title %}
+Secure Login | TyreTreadVision
+{% endblock %}
+
+{% block styles %}
+
+<link rel="stylesheet"
+      href="{{ url_for(
+          'static',
+          filename='css/auth.css'
+      ) }}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="auth-section login-section">
+
+    <div class="auth-shell login-shell">
+
+
+        <!-- AUTOMOTIVE VISUAL PANEL -->
+
+        <aside class="auth-visual login-visual">
+
+            <div class="auth-visual-background"></div>
+
+            <div class="auth-visual-content">
+
+                <span class="auth-kicker">
+
+                    SECURE RESEARCH ACCESS
+
+                </span>
+
+                <h1>
+                    Visual intelligence.
+                    <br>
+                    Informed decisions.
+                </h1>
+
+                <p>
+                    Access the vehicle fleet tyre
+                    condition monitoring research
+                    environment.
+                </p>
+
+                <div class="login-visual-wheel">
+
+                    <div class="wheel-outer">
+
+                        <div class="wheel-inner">
+
+                            <div class="wheel-center"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="visual-specifications">
+
+                    <div>
+
+                        <strong>03</strong>
+
+                        <small>Target Classes</small>
+
+                    </div>
+
+                    <div>
+
+                        <strong>04</strong>
+
+                        <small>Learning Models</small>
+
+                    </div>
+
+                    <div>
+
+                        <strong>SMT</strong>
+
+                        <small>Visual Features</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="auth-visual-footer">
+
+                AUTOMOTIVE INTELLIGENCE LABORATORY
+
+            </div>
+
+        </aside>
+
+
+        <!-- LOGIN FORM -->
+
+        <div class="auth-form-panel login-form-panel">
+
+            <div class="auth-heading">
+
+                <span class="eyebrow">
+
+                    ACCOUNT AUTHENTICATION
+
+                </span>
+
+                <h2>Welcome Back</h2>
+
+                <p>
+                    Select your role and enter your
+                    account credentials.
+                </p>
+
+            </div>
+
+
+            <form action="{{ url_for('auth.login') }}"
+                  method="POST"
+                  class="auth-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+
+                <!-- ROLE SELECTION -->
+
+                <fieldset class="role-fieldset">
+
+                    <legend>Select Account Role</legend>
+
+                    <div class="role-selector">
+
+
+                        <label class="role-option">
+
+                            <input type="radio"
+                                   name="role"
+                                   value="admin"
+                                   {% if selected_role == 'admin' %}
+                                   checked
+                                   {% endif %}
+                                   required>
+
+                            <span class="role-card">
+
+                                <span class="role-icon">A</span>
+
+                                <strong>Administrator</strong>
+
+                                <small>Research Management</small>
+
+                            </span>
+
+                        </label>
+
+
+                        <label class="role-option">
+
+                            <input type="radio"
+                                   name="role"
+                                   value="user"
+                                   {% if selected_role == 'user' %}
+                                   checked
+                                   {% endif %}
+                                   required>
+
+                            <span class="role-card">
+
+                                <span class="role-icon">U</span>
+
+                                <strong>Fleet User</strong>
+
+                                <small>Condition Prediction</small>
+
+                            </span>
+
+                        </label>
+
+
+                    </div>
+
+                </fieldset>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           name="email"
+                           id="email"
+                           autocomplete="username"
+                           maxlength="254"
+                           value="{{ email }}"
+                           placeholder="Enter registered email"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           name="password"
+                           id="password"
+                           autocomplete="current-password"
+                           maxlength="128"
+                           placeholder="Enter your password"
+                           required>
+
+                </div>
+
+
+                <button type="submit"
+                        class="auth-submit">
+
+                    Access Platform
+
+                    <span>&rarr;</span>
+
+                </button>
+
+
+                <p class="auth-switch">
+
+                    New fleet user?
+
+                    <a href="{{ url_for('auth.register') }}">
+                        Create an account
+                    </a>
+
+                </p>
+
+                <div class="auth-security-note">
+
+                    Role-Based Access &middot;
+                    LMDB Authentication &middot;
+                    Secure Sessions
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

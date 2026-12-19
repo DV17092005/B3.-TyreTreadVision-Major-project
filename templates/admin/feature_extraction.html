@@ -1,0 +1,194 @@
+{% extends "admin/base.html" %}
+
+
+{% block research_content %}
+
+
+
+
+
+{% if data %}
+
+
+<section class="dashboard-metrics">
+
+    <article class="metric-card metric-blue">
+
+        <small>TRAINING FEATURES</small>
+
+        <strong>{{ data.train_count }}</strong>
+
+    </article>
+
+    <article class="metric-card metric-violet">
+
+        <small>TESTING FEATURES</small>
+
+        <strong>{{ data.test_count }}</strong>
+
+    </article>
+
+    <article class="metric-card metric-amber">
+
+        <small>SMT FEATURE DIMENSION</small>
+
+        <strong>{{ data.feature_dim }}</strong>
+
+    </article>
+
+    <article class="metric-card metric-coral">
+
+        <small>EXECUTION DEVICE</small>
+
+        <strong class="metric-text">
+
+            {{ data.device | upper }}
+
+        </strong>
+
+    </article>
+
+</section>
+
+
+<section class="dashboard-panel">
+
+    <h2>SMT Architecture Configuration</h2>
+
+    <div class="table-responsive">
+
+        <table class="data-table research-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Architecture Parameter</th>
+
+                    <th>Value</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Visual Patches</td>
+                    <td>{{ data.patch_count }}</td>
+                </tr>
+
+                <tr>
+                    <td>Embedding Dimension</td>
+                    <td>{{ data.embedding_dim }}</td>
+                </tr>
+
+                <tr>
+                    <td>Attention Heads</td>
+                    <td>{{ data.attention_heads }}</td>
+                </tr>
+
+                <tr>
+                    <td>Sparse Top-K Connections</td>
+                    <td>{{ data.sparse_top_k }}</td>
+                </tr>
+
+                <tr>
+                    <td>Transformer Layers</td>
+                    <td>{{ data.transformer_layers }}</td>
+                </tr>
+
+                <tr>
+                    <td>Feature Dimensions</td>
+                    <td>{{ data.feature_dim }}</td>
+                </tr>
+
+                <tr>
+                    <td>Training Epochs</td>
+                    <td>{{ data.epochs }}</td>
+                </tr>
+
+                <tr>
+                    <td>Batch Size</td>
+                    <td>{{ data.batch_size }}</td>
+                </tr>
+
+                <tr>
+                    <td>Learning Rate</td>
+                    <td>{{ data.learning_rate }}</td>
+                </tr>
+
+                <tr>
+                    <td>Training Feature Shape</td>
+                    <td>{{ data.train_shape }}</td>
+                </tr>
+
+                <tr>
+                    <td>Testing Feature Shape</td>
+                    <td>{{ data.test_shape }}</td>
+                </tr>
+
+                <tr>
+                    <td>Processing Duration</td>
+                    <td>{{ data.elapsed_seconds }} seconds</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-panel">
+
+    <h2>Epoch-Wise Training Loss</h2>
+
+    <div class="table-responsive">
+
+        <table class="data-table research-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Epoch</th>
+
+                    <th>Cross-Entropy Loss</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for loss in data.loss_history %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <td>{{ "%.6f"|format(loss) }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+
+
+{% endif %}
+
+
+{% endblock %}

@@ -1,0 +1,258 @@
+{% extends "user/base.html" %}
+
+{% block title %}
+Fleet Dashboard | TyreTreadVision
+{% endblock %}
+
+
+{% block content %}
+
+
+<section class="fleet-welcome">
+
+    <div class="fleet-welcome-content">
+
+        <span class="eyebrow">
+            FLEET INSPECTION WORKSPACE
+        </span>
+
+        <h1>
+
+            Welcome, {{ account.full_name }}
+
+        </h1>
+
+        <p>
+
+            Access image-based tyre condition monitoring,
+            inspection records and maintenance inferences
+            for your vehicle fleet.
+
+        </p>
+
+        <a href="{{ url_for(
+            'user.inspection_module',
+            section='prediction'
+        ) }}"
+           class="btn btn-primary">
+
+            Open Prediction Module &rarr;
+
+        </a>
+
+    </div>
+
+
+    <div class="fleet-welcome-visual"></div>
+
+</section>
+
+
+<!-- FLEET PROFILE SUMMARY -->
+
+<section class="dashboard-metrics">
+
+    <article class="metric-card metric-blue">
+
+        <small>FLEET SIZE</small>
+
+        <strong>{{ account.fleet_size }}</strong>
+
+        <span>Registered Vehicles</span>
+
+    </article>
+
+
+    <article class="metric-card metric-amber">
+
+        <small>ACCOUNT STATUS</small>
+
+        <strong class="metric-text">Approved</strong>
+
+        <span>Authorized Fleet User</span>
+
+    </article>
+
+
+    <article class="metric-card metric-violet">
+
+        <small>VEHICLE TYPE</small>
+
+        <strong class="metric-text">
+
+            {{ account.vehicle_type }}
+
+        </strong>
+
+        <span>Primary Fleet Category</span>
+
+    </article>
+
+
+    <article class="metric-card metric-coral">
+
+        <small>INSPECTION FREQUENCY</small>
+
+        <strong class="metric-text">
+
+            {{ account.inspection_frequency }}
+
+        </strong>
+
+        <span>Fleet Inspection Schedule</span>
+
+    </article>
+
+</section>
+
+
+<section class="dashboard-panel"><h2>Tyre inspection workflow</h2><div class="inspection-flow"><span>1. Upload tyre image</span><span>2. Select model</span><span>3. Predict condition</span><span>4. Review results</span><span>5. View history</span></div><a class="btn btn-primary" href="{{ url_for('user.inspection_module',section='prediction') }}">Start inspection &rarr;</a></section>
+<!-- USER SERVICES -->
+
+<section class="dashboard-section">
+
+    <div class="dashboard-section-heading">
+
+        <span class="eyebrow">INSPECTION SERVICES</span>
+
+        <h2>Fleet Intelligence Modules</h2>
+
+    </div>
+
+
+    <div class="pipeline-grid">
+
+        {% for key, module in user_modules.items() %}
+
+        <article class="pipeline-card">
+
+            <div class="pipeline-top">
+
+                <span class="pipeline-number">
+
+                    0{{ loop.index }}
+
+                </span>
+
+                <span class="module-status">
+
+                    Available
+
+                </span>
+
+            </div>
+
+            <h3>{{ module.title }}</h3>
+
+            <p>{{ module.description }}</p>
+
+            <a href="{{ url_for(
+                'user.inspection_module',
+                section=key
+            ) }}">
+
+                Open Module &rarr;
+
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+
+        <article class="pipeline-card">
+
+            <div class="pipeline-top">
+
+                <span class="pipeline-number">04</span>
+
+                <span class="module-status module-available">
+
+                    Available
+
+                </span>
+
+            </div>
+
+            <h3>User Profile</h3>
+
+            <p>
+
+                View personal information,
+                organization details and
+                registered fleet credentials.
+
+            </p>
+
+            <a href="{{ url_for('user.profile') }}">
+
+                View Profile &rarr;
+
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- CLASSIFICATION INFORMATION -->
+
+<section class="dashboard-section">
+
+    <div class="dashboard-section-heading">
+
+        <span class="eyebrow">CONDITION MONITORING</span>
+
+        <h2>Target Condition Categories</h2>
+
+    </div>
+
+    <div class="dashboard-classes">
+
+        <article class="class-summary class-new">
+
+            <span>CLASS 00</span>
+
+            <h3>NEW</h3>
+
+            <p>New tyre condition</p>
+
+        </article>
+
+
+        <article class="class-summary class-serviceable">
+
+            <span>CLASS 01</span>
+
+            <h3>SERVICEABLE</h3>
+
+            <p>Serviceable tyre condition</p>
+
+        </article>
+
+
+        <article class="class-summary class-unusable">
+
+            <span>CLASS 02</span>
+
+            <h3>UNUSABLE</h3>
+
+            <p>Unusable tyre condition</p>
+
+        </article>
+
+    </div>
+
+    <p class="section-footnote">
+
+        Image classification provides research-based
+        condition estimates and does not replace
+        professional tyre safety inspection.
+
+    </p>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,1058 @@
+{% extends "dashboard_base.html" %}
+
+
+<!-- =================================================
+     PAGE TITLE
+================================================== -->
+
+{% block title %}
+
+    {% if stage_info is defined %}
+
+        {{ stage_info.title }} | TyreTreadVision
+
+    {% else %}
+
+        Administrator | TyreTreadVision
+
+    {% endif %}
+
+{% endblock %}
+
+
+<!-- =================================================
+     ADMINISTRATOR PAGE CONTENT
+================================================== -->
+
+{% block content %}
+
+
+{% if stage_info is defined %}
+
+
+<!-- =================================================
+     RESEARCH MODULE HEADING
+================================================== -->
+
+<section class="dashboard-intro">
+
+    <div>
+
+        <span class="eyebrow">
+
+            AUTOMOTIVE INTELLIGENCE / RESEARCH WORKSPACE
+
+        </span>
+
+
+        <h1>
+
+            {{ stage_info.title }}
+
+        </h1>
+
+
+        <p>
+
+            Vehicle Fleet Tyre Tread Condition
+            Monitoring and Wear Inferences
+
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-emblem">
+
+        <strong>SMT</strong>
+
+        <small>
+
+            RESEARCH WORKSPACE
+
+        </small>
+
+    </div>
+
+</section>
+
+
+<!-- =================================================
+     RESEARCH PROCESSING CONTROL
+================================================== -->
+
+<section class="research-control">
+
+
+    <!-- PROCESSING INFORMATION -->
+
+    <div>
+
+        <span class="eyebrow">
+
+            RESEARCH PROCESSING CONTROL
+
+        </span>
+
+
+        <h2>
+
+            {{ stage_info.action }}
+
+        </h2>
+
+
+        {% if data %}
+
+
+            <p>
+
+                Research processing results
+                are available for this module.
+
+            </p>
+
+
+            <p>
+
+                Last updated:
+
+                {{ data.updated_at }}
+
+            </p>
+
+
+            {% if data.run_id %}
+
+            <p>
+
+                Execution ID:
+
+                {{ data.run_id[:12] }}
+
+            </p>
+
+            {% endif %}
+
+
+            {% if data.elapsed_seconds is defined %}
+
+            <p>
+
+                <strong>
+
+                    Processing Duration:
+
+                </strong>
+
+                {{ data.elapsed_seconds }} seconds
+
+            </p>
+
+            {% endif %}
+
+
+        {% else %}
+
+
+            <p>
+
+                Execute the research operation
+                to generate actual processing
+                results and analytical information.
+
+            </p>
+
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- PROCESSING ACTIONS -->
+
+    <div>
+
+
+        {% if ready %}
+
+
+            <form method="POST"
+                  action="{{ url_for(
+                      'admin.research_module',
+                      section=stage
+                  ) }}">
+
+
+                <!-- CSRF PROTECTION -->
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+
+                <!-- EXECUTION BUTTON -->
+
+                <button type="submit"
+                        name="action"
+                        value="run"
+                        class="btn btn-primary">
+
+
+                    {% if data %}
+
+                        {% if stage == "train-test-split" %}Refresh Split Charts{% else %}Re-run Processing{% endif %}
+
+                    {% else %}
+
+                        {{ stage_info.action }}
+
+                    {% endif %}
+
+                    &rarr;
+
+                </button>
+
+            </form>
+
+
+        {% else %}
+
+
+            <!-- OPEN PREREQUISITE MODULE -->
+
+            {% if prerequisite %}
+
+            <a href="{{ url_for(
+                'admin.research_module',
+                section=prerequisite
+            ) }}"
+               class="btn btn-primary">
+
+                Complete Previous Stage &rarr;
+
+            </a>
+
+            {% endif %}
+
+
+        {% endif %}
+
+
+        <!-- PROCESSING STATUS -->
+
+        <div style="margin-top: 12px;">
+
+
+            {% if data %}
+
+
+                {% if stage == 'model-training'
+                      and data.completed_models == 0 %}
+
+                <span class="account-status status-rejected">
+
+                    Training Failed
+
+                </span>
+
+
+                {% elif stage == 'model-training'
+                        and data.failed_models > 0 %}
+
+                <span class="account-status status-pending">
+
+                    Partially Completed
+
+                </span>
+
+
+                {% else %}
+
+                <span class="account-status status-approved">
+
+                    Processing Completed
+
+                </span>
+
+                {% endif %}
+
+
+            {% elif not ready %}
+
+
+                <span class="account-status status-revoked">
+
+                    Previous Stage Required
+
+                </span>
+
+
+            {% else %}
+
+
+                <span class="account-status status-pending">
+
+                    Awaiting Processing
+
+                </span>
+
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================================
+     DATASET PROCESSING PERFORMANCE
+================================================== -->
+
+{% if stage == 'dataset' and data %}
+
+
+{% if data.elapsed_seconds is defined
+      and data.parallel_workers is defined
+      and data.total_size_mb is defined %}
+
+
+<section class="dashboard-metrics">
+
+
+    <!-- PROCESSING DURATION -->
+
+    <article class="metric-card metric-blue">
+
+        <small>
+
+            PROCESSING DURATION
+
+        </small>
+
+        <strong class="metric-text">
+
+            {{ data.elapsed_seconds }} s
+
+        </strong>
+
+        <span>
+
+            Dataset indexing time
+
+        </span>
+
+    </article>
+
+
+    <!-- PARALLEL WORKERS -->
+
+    <article class="metric-card metric-violet">
+
+        <small>
+
+            PARALLEL WORKERS
+
+        </small>
+
+        <strong>
+
+            {{ data.parallel_workers }}
+
+        </strong>
+
+        <span>
+
+            Simultaneous image processing
+
+        </span>
+
+    </article>
+
+
+    <!-- DATASET STORAGE -->
+
+    <article class="metric-card metric-amber">
+
+        <small>
+
+            DATASET SIZE
+
+        </small>
+
+        <strong class="metric-text">
+
+            {{ data.total_size_mb }} MB
+
+        </strong>
+
+        <span>
+
+            All dataset image files
+
+        </span>
+
+    </article>
+
+
+    <!-- PROCESSING SPEED -->
+
+    <article class="metric-card metric-coral">
+
+        <small>
+
+            INDEXING THROUGHPUT
+
+        </small>
+
+        <strong class="metric-text">
+
+            {% if data.elapsed_seconds > 0 %}
+
+                {{ "%.2f"|format(
+                    data.discovered_count
+                    / data.elapsed_seconds
+                ) }}
+
+            {% else %}
+
+                N/A
+
+            {% endif %}
+
+        </strong>
+
+        <span>
+
+            Images processed per second
+
+        </span>
+
+    </article>
+
+
+</section>
+
+
+{% endif %}
+
+
+{% endif %}
+
+
+<!-- =================================================
+     INDIVIDUAL RESEARCH MODULE CONTENT
+================================================== -->
+
+{% block research_content %}
+
+
+{% endblock %}
+
+
+<!-- =================================================
+     SEPARATE DATASET PLOTLY CHART GENERATION
+================================================== -->
+
+{% if stage in ['dataset', 'preprocessing']
+      and data
+      and not charts
+      and not chart_errors %}
+
+
+<section class="research-control">
+
+
+    <div>
+
+
+        <span class="eyebrow">
+
+            RESEARCH ANALYTICAL VISUALIZATION
+
+        </span>
+
+
+        <h2>
+
+            Generate Plotly Analytics
+
+        </h2>
+
+
+        <p>
+
+            Processing has been completed
+            successfully. The processing metadata
+            has been saved.
+
+        </p>
+
+
+        <p>
+
+            Generate analytical charts without repeating processing.
+
+        </p>
+
+
+        <div style="margin-top: 12px;">
+
+            <span class="account-status status-approved">
+
+                Results Ready
+
+            </span>
+
+
+            <span class="account-status status-pending">
+
+                Charts Not Generated
+
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- GENERATE CHARTS BUTTON -->
+
+    <form method="POST"
+          action="{{ url_for(
+              'admin.research_module',
+              section=stage
+          ) }}">
+
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+
+        <button type="submit"
+                name="action"
+                value="charts"
+                class="btn btn-primary">
+
+            Generate Plotly Charts &rarr;
+
+        </button>
+
+
+    </form>
+
+
+</section>
+
+
+{% endif %}
+
+
+<!-- =================================================
+     PLOTLY ANALYTICAL VISUALIZATIONS
+================================================== -->
+
+{% if charts %}
+
+
+<section class="dashboard-section">
+
+
+    <div class="dashboard-section-heading">
+
+
+        <span class="eyebrow">
+
+            PLOTLY ANALYTICAL VISUALIZATIONS
+
+        </span>
+
+
+        <h2>
+
+            Research Analytics
+
+        </h2>
+
+
+        <p>
+
+            Analytical visualizations generated
+            from actual research processing results.
+
+        </p>
+
+
+        <p>
+
+            Generated Charts: {{ charts | length }}
+
+        </p>
+
+
+        {% if data.chart_generation_seconds is defined %}
+
+
+        <p>
+
+            Chart Generation Duration:
+
+            {{ data.chart_generation_seconds }} seconds
+
+        </p>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- PLOTLY CHART GALLERY -->
+
+    <div class="research-chart-grid">
+
+
+        {% for chart in charts %}
+
+
+        <article class="research-chart">
+
+
+            <!-- CHART HEADER -->
+
+            <div class="research-chart-header">
+
+
+                <h3>
+
+                    {{ chart.title }}
+
+                </h3>
+
+
+                <span>
+
+                    PLOTLY / {{ "%02d"|format(loop.index) }}
+
+                </span>
+
+
+            </div>
+
+
+            <!-- CHART IMAGE -->
+
+            <a href="{{ url_for(
+                'static',
+                filename=chart.path
+            ) }}"
+               target="_blank"
+               rel="noopener noreferrer">
+
+
+                <img src="{{ url_for(
+                    'static',
+                    filename=chart.path
+                ) }}"
+                     alt="{{ chart.title }}"
+                     loading="lazy">
+
+
+            </a>
+
+
+            <!-- CHART ACTIONS -->
+
+            <div class="research-chart-footer">
+
+
+                <div style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                ">
+
+
+                    <!-- VIEW CHART -->
+
+                    <a href="{{ url_for(
+                        'static',
+                        filename=chart.path
+                    ) }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-outline">
+
+                        View Full Chart
+
+                    </a>
+
+
+                    <!-- DOWNLOAD CHART -->
+
+                    <a href="{{ url_for(
+                        'static',
+                        filename=chart.path
+                    ) }}"
+                       download
+                       class="btn btn-primary">
+
+                        Download Chart
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </article>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+</section>
+
+
+<!-- REGENERATE EXISTING DATASET CHARTS -->
+
+{% if stage in ['dataset', 'preprocessing'] and not chart_errors %}
+
+
+<section class="research-control">
+
+
+    <div>
+
+        <h2>
+
+            Visualization Completed
+
+        </h2>
+
+        <p>
+
+            The existing Plotly charts can be regenerated
+            without repeating processing.
+
+        </p>
+
+    </div>
+
+
+    <form method="POST"
+          action="{{ url_for(
+              'admin.research_module',
+              section=stage
+          ) }}">
+
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+
+        <button type="submit"
+                name="action"
+                value="charts"
+                class="btn btn-outline">
+
+            Regenerate Charts
+
+        </button>
+
+
+    </form>
+
+
+</section>
+
+
+{% endif %}
+
+
+{% endif %}
+
+
+<!-- =================================================
+     PLOTLY CHART EXPORT ERROR HANDLING
+================================================== -->
+
+{% if chart_errors %}
+
+
+<section class="dashboard-panel"
+
+         style="
+            background: #F0E0C8;
+            border-color: #D9BE93;
+            border-left-color: #B77A32;
+         ">
+
+
+    <h3 style="color: #81551F;">
+
+        Chart Export Information
+
+    </h3>
+
+
+    <p>
+
+        Some Plotly charts could not be generated.
+        Successfully completed processing results
+        remain available.
+
+    </p>
+
+
+    <!-- ACTUAL CHART EXPORT ERRORS -->
+
+    {% for error in chart_errors %}
+
+
+    <p style="
+        margin-top: 10px;
+        color: #81551F;
+    ">
+
+        {{ loop.index }}. {{ error }}
+
+    </p>
+
+
+    {% endfor %}
+
+
+    <p style="margin-top: 12px;">
+
+        Verify Plotly, Kaleido and Chrome
+        installation before regenerating charts.
+
+    </p>
+
+
+    {% if data %}
+
+
+    <form method="POST"
+          action="{{ url_for(
+              'admin.research_module',
+              section=stage
+          ) }}">
+
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+
+        <button type="submit"
+                name="action"
+                value="charts"
+                class="btn btn-primary">
+
+            Regenerate Plotly Charts &rarr;
+
+        </button>
+
+
+    </form>
+
+
+    {% endif %}
+
+
+</section>
+
+
+{% endif %}
+
+
+<!-- =================================================
+     EMPTY RESEARCH WORKSPACE
+================================================== -->
+
+{% if not data %}
+
+
+<section class="pending-module">
+
+
+    <!-- CSS ANIMATION -->
+
+    <div class="pending-symbol">
+
+        <span></span>
+
+        <span></span>
+
+        <span></span>
+
+    </div>
+
+
+    <span class="eyebrow">
+
+        TYRETREADVISION / RESEARCH EXECUTION
+
+    </span>
+
+
+    {% if ready %}
+
+
+        <h2>
+
+            No Research Results Available
+
+        </h2>
+
+
+        {% if stage == 'dataset' %}
+
+
+        <p>
+
+            Click Analyze Dataset to load the
+            tyre images available in the existing
+            Dataset directory.
+
+            Processing progress will be displayed
+            in the CMD terminal.
+
+        </p>
+
+
+        {% else %}
+
+
+        <p>
+
+            Click the processing button above
+            to execute this research module.
+
+            Generated processing results and
+            analytical visualizations will
+            appear after successful execution.
+
+        </p>
+
+
+        {% endif %}
+
+
+    {% else %}
+
+
+        <h2>
+
+            Previous Processing Stage Required
+
+        </h2>
+
+
+        <p>
+
+            This research operation depends on
+            the results generated by a previous
+            processing stage.
+
+            Complete the required module before
+            executing this operation.
+
+        </p>
+
+
+        {% if prerequisite %}
+
+
+        <a href="{{ url_for(
+            'admin.research_module',
+            section=prerequisite
+        ) }}"
+           class="btn btn-primary">
+
+            Open Required Research Module &rarr;
+
+        </a>
+
+
+        {% endif %}
+
+
+    {% endif %}
+
+
+</section>
+
+
+{% endif %}
+
+
+<!-- =================================================
+     RESEARCH WORKSPACE FOOTER
+================================================== -->
+
+<section class="dashboard-panel"
+
+         style="
+            margin-top: 25px;
+            background: #E4D6C6;
+         ">
+
+
+    <div class="panel-toolbar">
+
+
+        <div>
+
+
+            <h2>
+
+                TyreTreadVision Research Workspace
+
+            </h2>
+
+
+            <small>
+
+                Computer Vision &middot;
+                Sparse Mixer Transformer &middot;
+                Machine Learning Classification
+
+            </small>
+
+
+        </div>
+
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="btn btn-outline">
+
+            &larr; Return to Admin Dashboard
+
+        </a>
+
+
+    </div>
+
+
+</section>
+
+
+{% endif %}
+
+
+{% endblock %}

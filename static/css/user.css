@@ -1,0 +1,233 @@
+/* =========================================
+   FLEET USER THEME
+========================================= */
+
+.user-portal {
+    --portal-accent: #41638E;
+    --portal-sidebar: #D3DDEB;
+    --portal-background: #E9E5DE;
+}
+
+
+/* =========================================
+   FLEET USER WELCOME
+========================================= */
+
+.fleet-welcome {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+
+    min-height: 300px;
+
+    overflow: hidden;
+
+    border: 1px solid #BCAB98;
+
+    background: #DFCEBA;
+
+    margin-bottom: 25px;
+}
+
+.fleet-welcome-content {
+    padding: 35px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.fleet-welcome-content .eyebrow {
+    color: #854323;
+}
+
+.fleet-welcome-content h1 {
+    font-size: clamp(27px, 3vw, 39px);
+
+    line-height: 1.25;
+    letter-spacing: -1px;
+
+    color: #343A43;
+}
+
+.fleet-welcome-content p {
+    color: #625B54;
+
+    font-size: 14px;
+
+    margin: 17px 0 25px;
+}
+
+.fleet-welcome-visual {
+    background:
+
+        linear-gradient(
+            90deg,
+            #DFCEBA,
+            rgba(223,206,186,0.05)
+        ),
+
+        url("../images/tyre_hero.jpg")
+        center / cover no-repeat,
+
+        #A6A7AA;
+}
+
+
+/* =========================================
+   USER PROFILE
+========================================= */
+
+.profile-banner {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    padding: 30px;
+
+    margin-bottom: 25px;
+
+    background: #D4DEED;
+
+    border: 1px solid #AEBFD6;
+    border-left: 5px solid #41638E;
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #41638E;
+
+    color: #FFFFFF;
+
+    font-size: 36px;
+    font-weight: 800;
+
+    flex-shrink: 0;
+}
+
+.profile-banner h2 {
+    font-size: 27px;
+    color: #343A43;
+}
+
+.profile-banner p {
+    color: #536A87;
+    font-size: 14px;
+}
+
+.profile-banner small {
+    color: #646B75;
+    font-size: 12px;
+}
+
+.profile-banner > .account-status {
+    margin-left: auto;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+
+    margin-top: 25px;
+}
+
+.profile-item {
+    min-width: 0;
+
+    background: #E9EDF3;
+
+    border-left: 3px solid #547DB7;
+
+    padding: 17px;
+}
+
+.profile-item small {
+    display: block;
+
+    color: #646B75;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.profile-item strong {
+    display: block;
+
+    color: #343A43;
+
+    font-size: 14px;
+
+    margin-top: 7px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   RESPONSIVE USER WORKSPACE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+
+    .fleet-welcome {
+        grid-template-columns: 1fr;
+    }
+
+    .fleet-welcome-content {
+        padding: 25px;
+    }
+
+    .fleet-welcome-visual {
+        min-height: 180px;
+    }
+
+    .profile-banner {
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+
+    .profile-banner > .account-status {
+        margin-left: 0;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Inspection workspace */
+.inspection-form {margin-top:20px;display:grid;gap:18px}
+.inspection-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+.inspection-form label {display:grid;gap:7px;font-weight:700;color:#41454d;font-size:13px}
+.inspection-form input,.inspection-form select {width:100%;min-width:0;padding:12px;border:1px solid #b8c0cc;background:#fff;border-radius:4px;color:#343a43}
+.inspection-form button {justify-self:start}
+.inspection-images {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.inspection-images img {width:100%;height:280px;object-fit:contain;background:#dce2ea}
+.inspection-images figcaption {text-align:center;padding:8px;background:#d9c9b8;font-weight:700;font-size:12px}
+.inspection-result {background:#e9edf3;border-left:4px solid #547db7;padding:18px;min-width:0;overflow-wrap:anywhere}
+.inspection-result h3 {font-size:20px;margin-bottom:10px}
+.inspection-result p {font-size:13px;margin:10px 0;color:#555d68}
+.inspection-table {width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+.inspection-table th,.inspection-table td {text-align:left;border-bottom:1px solid #c5ccd6;padding:10px;vertical-align:middle}
+.inspection-table th {background:#dce3ec;color:#343a43}
+.inspection-thumb {width:72px;height:72px;object-fit:contain;background:#dce3ec}
+.condition-new {color:#41638e;font-weight:800}.condition-serviceable {color:#986323;font-weight:800}.condition-unusable {color:#b84b55;font-weight:800}
+.table-responsive {overflow-x:auto}
+@media(max-width:700px){.inspection-grid,.inspection-images{grid-template-columns:1fr}}
+
+.inspection-flow{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.inspection-flow span{flex:1 1 150px;padding:14px;background:#e9edf3;border-left:3px solid #547db7;color:#343a43;font-size:13px;font-weight:700}.model-readiness h3{margin-bottom:4px}

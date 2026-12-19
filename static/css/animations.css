@@ -1,0 +1,281 @@
+/* =========================================
+   CINEMATIC BACKGROUND ZOOM
+========================================= */
+
+@keyframes automotiveZoom {
+
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.12);
+    }
+}
+
+
+/* =========================================
+   HERO TEXT ENTRANCE
+========================================= */
+
+@keyframes automotiveEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* =========================================
+   FLOATING RESEARCH PANEL
+========================================= */
+
+@keyframes automotiveFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =========================================
+   COPPER INDICATOR PULSE
+========================================= */
+
+@keyframes copperPulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(164, 81, 45, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(164, 81, 45, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(164, 81, 45, 0);
+    }
+}
+
+
+/* =========================================
+   SCROLL INDICATOR MOVEMENT
+========================================= */
+
+@keyframes scrollIndicator {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+
+/* =========================================
+   TYRE ROTATION
+========================================= */
+
+@keyframes tyreRotation {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   SPARSE PATCH ACTIVATION
+========================================= */
+
+@keyframes sparseActivation {
+
+    0%,
+    100% {
+        background: #A494C3;
+        transform: scale(1);
+        box-shadow: none;
+    }
+
+    50% {
+        background: #655192;
+        transform: scale(0.85);
+
+        box-shadow:
+            0 0 12px rgba(118, 100, 165, 0.5);
+    }
+}
+
+.active-patch:nth-child(3n) {
+    animation-delay: 0.4s;
+}
+
+.active-patch:nth-child(3n + 1) {
+    animation-delay: 0.8s;
+}
+
+.active-patch:nth-child(3n + 2) {
+    animation-delay: 1.2s;
+}
+
+
+/* =========================================
+   SMT FEATURE MOVEMENT
+========================================= */
+
+@keyframes featureMovement {
+
+    0%,
+    100% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scaleY(0.6);
+        opacity: 0.75;
+    }
+}
+
+.feature-bars span:nth-child(2n) {
+    animation-delay: 0.35s;
+}
+
+.feature-bars span:nth-child(3n) {
+    animation-delay: 0.7s;
+}
+
+.feature-bars span:nth-child(5n) {
+    animation-delay: 1.1s;
+}
+
+
+/* =========================================
+   ARCHITECTURE ARROW MOTION
+========================================= */
+
+@keyframes subtleFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* =========================================
+   PAGE CONTENT REVEAL
+========================================= */
+
+@keyframes revealContent {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    animation: revealContent 0.9s ease both;
+}
+
+
+/* =========================================
+   ADDITIONAL HERO CONTENT ANIMATIONS
+========================================= */
+
+.automotive-intro {
+    animation: revealContent 0.7s ease both;
+}
+
+.automotive-reference {
+    animation: revealContent 0.8s ease both;
+}
+
+.automotive-title-line {
+    animation: revealContent 0.8s ease 0.15s both;
+}
+
+.automotive-content h2 {
+    animation: revealContent 0.8s ease 0.2s both;
+}
+
+.automotive-description {
+    animation: revealContent 0.8s ease 0.3s both;
+}
+
+.automotive-actions {
+    animation: revealContent 0.8s ease 0.4s both;
+}
+
+.automotive-tags {
+    animation: revealContent 0.8s ease 0.5s both;
+}
+
+
+/* =========================================
+   AUTOMOTIVE BRAND HOVER
+========================================= */
+
+.brand-symbol {
+    transition: transform 0.5s ease;
+}
+
+.brand:hover .brand-symbol {
+    transform: rotate(45deg);
+}
+
+
+/* =========================================
+   ACCESSIBLE REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .automotive-video,
+    .laboratory-gif {
+        display: none;
+    }
+
+    .laboratory-still.has-motion {
+        display: block;
+    }
+}

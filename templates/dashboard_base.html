@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        {% block title %}
+        Dashboard | TyreTreadVision
+        {% endblock %}
+
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for(
+              'static',
+              filename='css/main.css'
+          ) }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for(
+              'static',
+              filename='css/animations.css'
+          ) }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for(
+              'static',
+              filename='css/dashboard.css'
+          ) }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for(
+              'static',
+              filename='css/' ~ portal_role ~ '.css'
+          ) }}">
+
+    {% block styles %}{% endblock %}
+
+</head>
+
+
+<body class="portal-body {{ portal_role }}-portal">
+
+
+    <!-- DASHBOARD TOP BAR -->
+
+    <header class="portal-header">
+
+        <a href="{{ url_for('index') }}"
+           class="portal-brand">
+
+            <div class="portal-logo">TV</div>
+
+            <div>
+
+                <strong>TyreTreadVision</strong>
+
+                <small>{{ portal_name }}</small>
+
+            </div>
+
+        </a>
+
+
+        <div class="portal-account">
+
+            <div class="account-avatar">
+
+                {{ g.account.full_name[0] | upper }}
+
+            </div>
+
+            <div>
+
+                <strong>{{ g.account.full_name }}</strong>
+
+                <small>
+                    {{ g.account.role | title }}
+                </small>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD WORKSPACE -->
+
+    <div class="portal-layout">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="portal-sidebar">
+
+            <div class="sidebar-heading">
+
+                <span>WORKSPACE</span>
+
+                <strong>{{ portal_name }}</strong>
+
+            </div>
+
+
+            <nav class="sidebar-navigation"
+                 aria-label="Dashboard navigation">
+
+                {% for item in nav_items %}
+
+                <a href="{{ item.url }}"
+                   class="sidebar-link
+                   {% if request.path == item.url %}
+                   active
+                   {% endif %}">
+
+                    <span class="nav-number">
+
+                        {{ item.number }}
+
+                    </span>
+
+                    <span>{{ item.label }}</span>
+
+                    <span class="nav-arrow">&rsaquo;</span>
+
+                </a>
+
+                {% endfor %}
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="workspace-label">
+
+                    <span></span>
+
+                    AUTHORIZED WORKSPACE
+
+                </div>
+
+                <form action="{{ url_for('auth.logout') }}"
+                      method="POST">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            class="logout-button">
+
+                        Logout
+
+                        <span>&rarr;</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+
+        <!-- PAGE CONTENT -->
+
+        <main class="portal-main">
+
+
+            {% with messages = get_flashed_messages(
+                with_categories=true
+            ) %}
+
+                {% for category, message in messages %}
+
+                <div class="flash-message flash-{{ category }}"
+                     role="status">
+
+                    {{ message }}
+
+                </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+
+            {% block content %}
+
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+
+    <!-- DASHBOARD FOOTER -->
+
+    <footer class="portal-footer">
+
+        <span>
+
+            &copy; {{ current_year }} TyreTreadVision
+
+        </span>
+
+        <span>
+
+            Automotive Intelligence Laboratory
+
+        </span>
+
+        <span>
+
+            {{ portal_role | upper }} WORKSPACE
+
+        </span>
+
+    </footer>
+
+</body>
+
+</html>

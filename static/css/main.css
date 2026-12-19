@@ -1,0 +1,590 @@
+/* =========================================
+   GLOBAL DESIGN CONFIGURATION
+========================================= */
+
+:root {
+    --primary: #A4512D;
+    --primary-dark: #743A22;
+    --secondary: #DBA77D;
+
+    --background: #E9E5DF;
+    --surface: #F1EBE2;
+    --white: #FFFFFF;
+
+    --text: #30343B;
+    --muted: #666C75;
+    --border: #C8C0B6;
+
+    --amber: #B77A32;
+    --violet: #7964AF;
+    --coral: #BE535B;
+
+    --shadow: 0 15px 40px rgba(45, 39, 33, 0.10);
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+video {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+summary {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: #DDB79A;
+    color: #30343B;
+}
+
+
+/* =========================================
+   COMMON PAGE LAYOUT
+========================================= */
+
+.container {
+    width: min(1380px, 92%);
+    margin: 0 auto;
+}
+
+.site-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.section-heading {
+    max-width: 900px;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -1.6px;
+    color: #343A43;
+}
+
+.section-heading h2 em {
+    color: var(--primary);
+    font-style: normal;
+}
+
+.section-heading p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+.section-footnote {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 24px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   WEBSITE HEADER
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(241, 235, 226, 0.97);
+    backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid #C6B8A8;
+    box-shadow: 0 3px 15px rgba(45, 39, 33, 0.05);
+}
+
+.header-container {
+    width: min(1500px, 94%);
+    min-height: 85px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+
+/* =========================================
+   WEBSITE BRAND
+========================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.brand-symbol {
+    width: 44px;
+    height: 44px;
+
+    border: 7px solid #343A43;
+    border-radius: 50%;
+
+    outline: 2px dashed #A4512D;
+    outline-offset: 3px;
+
+    display: grid;
+    place-items: center;
+
+    position: relative;
+}
+
+.brand-symbol span {
+    width: 13px;
+    height: 13px;
+
+    background: #A4512D;
+    border-radius: 50%;
+}
+
+.brand-text strong {
+    display: block;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: #30343B;
+}
+
+.brand-text strong span {
+    color: #A4512D;
+}
+
+.brand-text small {
+    display: block;
+    color: #73685E;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navigation a {
+    position: relative;
+    padding: 10px 0;
+    color: #454950;
+    font-size: 13px;
+    font-weight: 650;
+    transition: color 0.25s ease;
+}
+
+.navigation a::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.navigation a:hover {
+    color: var(--primary);
+}
+
+.navigation a:hover::after {
+    width: 100%;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.login-link {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.login-link:hover {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 25px;
+    min-height: 46px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(164, 81, 45, 0.20);
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+
+.btn-outline:hover {
+    background: #E0CCB9;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   WEBSITE FOOTER
+========================================= */
+
+.site-footer {
+    background: #D4CDC3;
+    border-top: 1px solid #BAAFA2;
+    padding: 35px 0;
+}
+
+.footer-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.site-footer h3 {
+    color: #343A43;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.site-footer p,
+.site-footer small {
+    color: #6B635A;
+    font-size: 12px;
+}
+
+.footer-center {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    color: #62574B;
+}
+
+.footer-right {
+    text-align: right;
+}
+
+
+/* =========================================
+   TEMPORARY LOGIN AND SIGNUP PAGES
+========================================= */
+
+.placeholder-page {
+    min-height: 65vh;
+    padding: 100px 0;
+}
+
+.placeholder-page h1 {
+    color: #343A43;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.2;
+    font-weight: 750;
+}
+
+.placeholder-page p {
+    color: var(--muted);
+    margin: 20px 0 30px;
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #E3DED7;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #AD9580;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #A4512D;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1150px) {
+
+    .header-container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 15px 0;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    html {
+        scroll-padding-top: 155px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    html {
+        scroll-padding-top: 20px;
+    }
+
+    .site-header {
+        position: relative;
+    }
+
+    .header-container {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .brand-text strong {
+        font-size: 21px;
+    }
+
+    .brand-text small {
+        font-size: 8px;
+    }
+
+    .navigation {
+        gap: 12px;
+    }
+
+    .navigation a {
+        font-size: 11px;
+    }
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .footer-layout {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-right {
+        text-align: center;
+    }
+}
+
+/* =========================================
+   FLASK FLASH MESSAGES
+========================================= */
+
+.flash-container {
+
+    padding-top: 18px;
+
+    padding-bottom: 5px;
+
+}
+
+.flash-message {
+
+    padding: 15px 20px;
+
+    margin-bottom: 12px;
+
+    border: 1px solid #B8C6D8;
+
+    border-left: 5px solid #4678B8;
+
+    border-radius: 5px;
+
+    background: #DFE7F1;
+
+    color: #304E75;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    box-shadow: 0 5px 15px rgba(45, 39, 33, 0.06);
+
+    animation: revealContent 0.4s ease both;
+
+}
+
+
+/* Successful Operations */
+
+.flash-success {
+
+    background: #DCE5F2;
+
+    border-color: #A7BAD5;
+
+    border-left-color: #4678B8;
+
+    color: #304E75;
+
+}
+
+
+/* Error Messages */
+
+.flash-danger,
+.flash-error {
+
+    background: #F3DCDD;
+
+    border-color: #D8AAAE;
+
+    border-left-color: #BE535B;
+
+    color: #943940;
+
+}
+
+
+/* Warning Messages */
+
+.flash-warning {
+
+    background: #F0E0C8;
+
+    border-color: #D9BE93;
+
+    border-left-color: #B77A32;
+
+    color: #81551F;
+
+}
+
+
+/* Information Messages */
+
+.flash-info {
+
+    background: #E5DDF2;
+
+    border-color: #C6B7DD;
+
+    border-left-color: #7964AF;
+
+    color: #604D83;
+
+}

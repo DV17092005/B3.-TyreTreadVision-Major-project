@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==========================================
+         META CONFIGURATION
+    =========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Vehicle Fleet Tyre Tread Condition
+          Monitoring and Wear Inferences using Sparse
+          Mixer Transformer and Extreme Learning Machine.">
+
+    <meta name="author"
+          content="TyreTreadVision Research">
+
+    <meta name="theme-color"
+          content="#F1EBE2">
+
+
+    <!-- ==========================================
+         PAGE TITLE
+    =========================================== -->
+
+    <title>
+
+        {% block title %}
+
+        TyreTreadVision | Automotive Intelligence
+
+        {% endblock %}
+
+    </title>
+
+
+    <!-- ==========================================
+         COMMON STYLESHEETS
+    =========================================== -->
+
+    <link rel="stylesheet"
+          href="{{ url_for(
+              'static',
+              filename='css/main.css'
+          ) }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for(
+              'static',
+              filename='css/animations.css'
+          ) }}">
+
+
+    <!-- PAGE-SPECIFIC STYLESHEETS -->
+
+    {% block styles %}
+
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         COMMON WEBSITE HEADER
+    =========================================== -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+
+            <!-- WEBSITE BRAND -->
+
+            <a href="{{ url_for('index') }}"
+               class="brand"
+               aria-label="TyreTreadVision Homepage">
+
+                <div class="brand-symbol">
+
+                    <span></span>
+
+                </div>
+
+
+                <div class="brand-text">
+
+                    <strong>
+
+                        TyreTread<span>Vision</span>
+
+                    </strong>
+
+                    <small>
+
+                        AUTOMOTIVE INTELLIGENCE LABORATORY
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <!-- ==================================
+                 WEBSITE NAVIGATION
+            =================================== -->
+
+            <nav class="navigation"
+                 aria-label="Main navigation">
+
+
+                <a href="{{ url_for('index') }}">
+
+                    Home
+
+                </a>
+
+
+                <a href="{{ url_for(
+                    'index',
+                    _anchor='research'
+                ) }}">
+
+                    Research
+
+                </a>
+
+
+                <a href="{{ url_for(
+                    'index',
+                    _anchor='conditions'
+                ) }}">
+
+                    Target Classes
+
+                </a>
+
+
+                <a href="{{ url_for(
+                    'index',
+                    _anchor='models'
+                ) }}">
+
+                    Models
+
+                </a>
+
+
+                <a href="{{ url_for(
+                    'index',
+                    _anchor='methodology'
+                ) }}">
+
+                    Methodology
+
+                </a>
+
+
+                <a href="{{ url_for(
+                    'index',
+                    _anchor='portal'
+                ) }}">
+
+                    Portal
+
+                </a>
+
+
+            </nav>
+
+
+            <!-- ==================================
+                 AUTHENTICATION NAVIGATION
+            =================================== -->
+
+            <div class="header-actions">
+
+
+                {% if g.account %}
+
+
+                    <!-- ADMINISTRATOR DASHBOARD -->
+
+                    {% if g.account.role == 'admin' %}
+
+                    <a href="{{ url_for(
+                        'admin.dashboard'
+                    ) }}"
+                       class="btn btn-primary">
+
+                        Admin Dashboard
+
+                    </a>
+
+
+                    <!-- USER DASHBOARD -->
+
+                    {% elif g.account.role == 'user' %}
+
+                    <a href="{{ url_for(
+                        'user.dashboard'
+                    ) }}"
+                       class="btn btn-primary">
+
+                        User Dashboard
+
+                    </a>
+
+                    {% endif %}
+
+
+                    <!-- AUTHENTICATED LOGOUT -->
+
+                    <form action="{{ url_for(
+                        'auth.logout'
+                    ) }}"
+                          method="POST">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <button type="submit"
+                                class="btn btn-outline">
+
+                            Logout
+
+                        </button>
+
+                    </form>
+
+
+                {% else %}
+
+
+                    <!-- PUBLIC LOGIN -->
+
+                    <a href="{{ url_for(
+                        'auth.login'
+                    ) }}"
+                       class="login-link">
+
+                        Login
+
+                    </a>
+
+
+                    <!-- USER REGISTRATION -->
+
+                    <a href="{{ url_for(
+                        'auth.register'
+                    ) }}"
+                       class="btn btn-primary">
+
+                        Sign Up &rarr;
+
+                    </a>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         FLASK FLASH MESSAGES
+    =========================================== -->
+
+    {% with messages = get_flashed_messages(
+        with_categories=true
+    ) %}
+
+
+        {% if messages %}
+
+
+        <div class="container flash-container"
+             aria-live="polite">
+
+
+            {% for category, message in messages %}
+
+
+            <div class="flash-message
+                        flash-{{ category }}"
+                 role="status">
+
+                {{ message }}
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    {% endwith %}
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="site-main">
+
+
+        {% block content %}
+
+
+        <section class="container placeholder-page">
+
+
+            <span class="eyebrow">
+
+                TYRETREADVISION / RESEARCH PLATFORM
+
+            </span>
+
+
+            <h1>
+
+                {{ page_heading | default(
+                    "Automotive Intelligence Platform"
+                ) }}
+
+            </h1>
+
+
+            <p>
+
+                {{ page_description | default(
+                    project_title
+                ) }}
+
+            </p>
+
+
+            <div class="access-buttons">
+
+
+                <a href="{{ url_for('index') }}"
+                   class="btn btn-primary">
+
+                    &larr; Return to Homepage
+
+                </a>
+
+
+                <a href="{{ url_for(
+                    'index',
+                    _anchor='research'
+                ) }}"
+                   class="btn btn-outline">
+
+                    Explore Research
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+        {% endblock %}
+
+
+    </main>
+
+
+    <!-- ==========================================
+         COMMON WEBSITE FOOTER
+    =========================================== -->
+
+    <footer class="site-footer">
+
+
+        <div class="container footer-layout">
+
+
+            <!-- PROJECT INFORMATION -->
+
+            <div class="footer-brand">
+
+
+                <h3>
+
+                    TyreTreadVision
+
+                </h3>
+
+
+                <p>
+
+                    Vehicle Fleet Tyre Tread Condition
+                    Monitoring and Wear Inferences
+
+                </p>
+
+
+                <small>
+
+                    Computer Vision and Automotive
+                    Machine Learning Research
+
+                </small>
+
+
+            </div>
+
+
+            <!-- RESEARCH TECHNOLOGIES -->
+
+            <div class="footer-center">
+
+
+                <strong>
+
+                    Research Technologies
+
+                </strong>
+
+
+                <span>
+
+                    Sparse Mixer Transformer
+
+                </span>
+
+
+                <span>
+
+                    SparseMixELM Classification
+
+                </span>
+
+
+                <span>
+
+                    Flask · LMDB · OpenCV · Plotly
+
+                </span>
+
+
+            </div>
+
+
+            <!-- COPYRIGHT INFORMATION -->
+
+            <div class="footer-right">
+
+
+                <p>
+
+                    &copy; {{ current_year }}
+
+                    TyreTreadVision
+
+                </p>
+
+
+                <small>
+
+                    Academic Research Platform
+
+                </small>
+
+
+                <p>
+
+                    Image-Based Automotive Intelligence
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </footer>
+
+
+</body>
+
+</html>

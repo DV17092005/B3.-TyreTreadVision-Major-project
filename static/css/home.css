@@ -1,0 +1,1753 @@
+/* =========================================
+   AUTOMOTIVE HOMEPAGE VARIABLES
+========================================= */
+
+:root {
+    --copper: #A4512D;
+    --copper-light: #DBA77D;
+    --titanium: #D3D0CB;
+    --automotive-ivory: #F1EBE2;
+    --automotive-dark: #252C35;
+    --automotive-muted: #6B7078;
+}
+
+
+/* =========================================
+   CINEMATIC AUTOMOTIVE HERO
+========================================= */
+
+.automotive-hero {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 760px;
+
+    display: flex;
+    align-items: center;
+
+    background: #343A43;
+    color: #FFFFFF;
+
+    overflow: hidden;
+}
+
+.automotive-background {
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    overflow: hidden;
+}
+
+.automotive-video,
+.automotive-poster {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.automotive-video {
+    z-index: 2;
+}
+
+.automotive-poster {
+    z-index: 1;
+    animation: automotiveZoom 18s ease-in-out infinite alternate;
+}
+
+.automotive-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(26, 30, 37, 0.94) 0%,
+            rgba(26, 30, 37, 0.83) 30%,
+            rgba(26, 30, 37, 0.42) 65%,
+            rgba(26, 30, 37, 0.18) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(20, 24, 30, 0.72),
+            transparent 50%
+        );
+}
+
+.automotive-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 65px 65px;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.automotive-content {
+    position: relative;
+    padding: 65px 0 105px;
+}
+
+.automotive-intro {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 15px;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    color: #F1C5A3;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.automotive-marker {
+    width: 8px;
+    height: 8px;
+
+    background: #DFA16D;
+    border-radius: 50%;
+
+    flex-shrink: 0;
+    animation: copperPulse 2s infinite;
+}
+
+.automotive-reference {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 30px 0 18px;
+
+    color: #CFD2D7;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.automotive-reference span {
+    width: 35px;
+    height: 1px;
+    background: #CF966A;
+}
+
+.automotive-content h1 {
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    font-size: clamp(46px, 5vw, 82px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -3px;
+
+    color: #FFFFFF;
+
+    max-width: min(800px, 64%);
+
+    animation: automotiveEntrance 1s ease both;
+}
+
+.automotive-content h1 span {
+    color: #DBA77D;
+}
+
+.automotive-title-line {
+    width: 85px;
+    height: 4px;
+
+    background: #DBA77D;
+    margin: 25px 0;
+}
+
+.automotive-content h2 {
+    max-width: min(650px, 62%);
+
+    color: #F1E9DF;
+
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.automotive-description {
+    max-width: min(620px, 62%);
+
+    margin-top: 20px;
+
+    color: #D4D7DC;
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
+.automotive-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-top: 30px;
+}
+
+.automotive-button,
+.automotive-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    min-height: 52px;
+    padding: 14px 25px;
+
+    border-radius: 3px;
+
+    font-size: 13px;
+    font-weight: 750;
+
+    transition: 0.3s ease;
+}
+
+.automotive-button {
+    background: #DBA77D;
+    border: 1px solid #DBA77D;
+    color: #252C35;
+}
+
+.automotive-button span {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.automotive-button:hover {
+    background: #F0C5A2;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(219, 167, 125, 0.2);
+}
+
+.automotive-outline {
+    color: #FFFFFF;
+    border: 1px solid #C1B6AA;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.automotive-outline:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-4px);
+}
+
+.automotive-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+.automotive-tags span {
+    padding: 4px 12px;
+
+    border-left: 2px solid #D4A178;
+
+    color: #D4D6DA;
+
+    font-size: 9px;
+    font-weight: 650;
+    letter-spacing: 1.3px;
+}
+
+
+/* =========================================
+   FLOATING RESEARCH CONFIGURATION PANEL
+========================================= */
+
+.automotive-panel {
+    position: absolute;
+
+    right: 5%;
+    bottom: 110px;
+
+    width: 300px;
+    padding: 25px;
+
+    background: rgba(241, 235, 226, 0.95);
+
+    backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-top: 4px solid #A4512D;
+
+    color: #252C35;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+
+    animation: automotiveFloat 5s ease-in-out infinite;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 15px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    color: #864321;
+}
+
+.panel-indicator {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #A4512D;
+}
+
+.panel-item {
+    padding: 13px 0;
+    border-bottom: 1px solid #C9C0B6;
+}
+
+.panel-item small {
+    display: block;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    color: #73685E;
+}
+
+.panel-item strong {
+    display: block;
+    margin-top: 4px;
+
+    color: #30343B;
+
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.panel-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 18px;
+
+    color: #864321;
+
+    font-size: 9px;
+    font-weight: 750;
+}
+
+.panel-footer span {
+    width: 20px;
+    height: 2px;
+    background: #A4512D;
+}
+
+
+/* =========================================
+   HERO BOTTOM STRIP
+========================================= */
+
+.automotive-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 20px 4%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    background: rgba(22, 26, 32, 0.55);
+    backdrop-filter: blur(12px);
+
+    color: #D4D6D9;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.automotive-bottom b {
+    color: #DBA77D;
+    padding: 0 6px;
+}
+
+.automotive-bottom a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.automotive-bottom a span {
+    color: #DBA77D;
+    font-size: 21px;
+
+    animation: scrollIndicator 1.5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   RESEARCH STATISTICS
+========================================= */
+
+.research-statistics {
+    background: #DCCDBD;
+
+    border-top: 1px solid #C0AD99;
+    border-bottom: 1px solid #C0AD99;
+}
+
+.statistics-layout {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 30px 22px;
+
+    border-right: 1px solid #BEAA96;
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-item > strong {
+    font-size: 37px;
+    line-height: 1.2;
+    font-weight: 800;
+
+    color: #8E4928;
+}
+
+.stat-item h3 {
+    font-size: 13px;
+    font-weight: 750;
+    color: #343A43;
+}
+
+.stat-item p {
+    color: #625B54;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   RESEARCH OVERVIEW
+========================================= */
+
+.research-section {
+    background: #EEE9E2;
+}
+
+.research-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.research-copy h3 {
+    font-size: 19px;
+    font-weight: 750;
+    color: #854323;
+    margin-bottom: 10px;
+}
+
+.research-copy > p {
+    color: #5E6269;
+    font-size: 15px;
+    line-height: 1.9;
+
+    margin-bottom: 25px;
+}
+
+.research-note {
+    padding: 23px;
+
+    background: #E3D4C4;
+    border-left: 4px solid #A4512D;
+
+    border-radius: 0 4px 4px 0;
+}
+
+.research-note strong {
+    color: #864321;
+    font-size: 15px;
+}
+
+.research-note p {
+    font-size: 14px;
+    color: #5D5145;
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   ANIMATED RESEARCH LABORATORY
+========================================= */
+
+.motion-laboratory {
+    background: #F7F1E9;
+
+    border: 1px solid #B9ADA0;
+    border-radius: 5px;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 35px rgba(58, 45, 33, 0.12);
+}
+
+.laboratory-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 18px 20px;
+
+    background: #DCCDBD;
+
+    color: #5B4838;
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.laboratory-header > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.laboratory-status {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    background: #A4512D;
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+    animation: copperPulse 2s infinite;
+}
+
+.laboratory-screen {
+    position: relative;
+
+    min-height: 320px;
+
+    background: #343A43;
+    overflow: hidden;
+}
+
+.laboratory-screen img {
+    width: 100%;
+    height: 380px;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.laboratory-still.has-motion {
+    display: none;
+}
+
+.laboratory-overlay {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        0deg,
+        rgba(26, 30, 37, 0.85),
+        transparent 60%
+    );
+}
+
+.laboratory-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+
+    border-left: 3px solid #DBA77D;
+    padding-left: 15px;
+
+    color: #FFFFFF;
+}
+
+.laboratory-caption span {
+    display: block;
+
+    color: #F1C5A3;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.laboratory-caption strong {
+    font-size: 24px;
+}
+
+.laboratory-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+
+    padding: 22px;
+}
+
+.laboratory-metrics > div {
+    border-left: 2px solid #A4512D;
+    padding-left: 12px;
+}
+
+.laboratory-metrics small {
+    display: block;
+
+    color: #73675B;
+    font-size: 9px;
+    letter-spacing: 0.6px;
+}
+
+.laboratory-metrics strong {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #343A43;
+    font-size: 13px;
+}
+
+.laboratory-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 12px 20px;
+
+    background: #E6DDD2;
+    border-top: 1px solid #C9BDB0;
+
+    color: #65574B;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   TARGET CLASS SECTION
+========================================= */
+
+.conditions-section {
+    background: #DDE2E9;
+}
+
+.condition-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 27px;
+}
+
+.condition-card {
+    --class-color: #4678B8;
+
+    position: relative;
+
+    background: #F8F9FB;
+
+    border: 1px solid #BFC8D4;
+    border-radius: 5px;
+
+    overflow: hidden;
+
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.condition-card.serviceable {
+    --class-color: #B17A2D;
+}
+
+.condition-card.unusable {
+    --class-color: #B84B55;
+}
+
+.condition-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(45, 55, 70, 0.15);
+}
+
+.condition-image {
+    position: relative;
+
+    height: 260px;
+
+    overflow: hidden;
+
+    background: #C6CDD7;
+    border-bottom: 5px solid var(--class-color);
+}
+
+.condition-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.6s ease;
+}
+
+.condition-card:hover .condition-image img {
+    transform: scale(1.08);
+}
+
+.condition-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    padding: 5px 13px;
+
+    background: #F5F6F8;
+    color: var(--class-color);
+
+    font-size: 24px;
+    font-weight: 800;
+
+    border-left: 3px solid var(--class-color);
+}
+
+.condition-content {
+    padding: 27px;
+}
+
+.condition-label {
+    color: var(--class-color);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.condition-content h3 {
+    color: var(--class-color);
+
+    font-size: 27px;
+    font-weight: 800;
+
+    margin: 8px 0 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.condition-content p {
+    font-size: 14px;
+    color: #646B75;
+
+    min-height: 90px;
+}
+
+.condition-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 20px;
+    padding-top: 15px;
+
+    border-top: 1px solid #D5DBE3;
+
+    font-size: 11px;
+}
+
+.condition-bottom strong {
+    color: var(--class-color);
+}
+
+
+/* =========================================
+   MACHINE LEARNING MODEL SECTION
+========================================= */
+
+.models-section {
+    background: #E7DCCD;
+}
+
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.model-card {
+    --model-color: #4678B8;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 26px;
+
+    background: #F8F5EF;
+
+    border: 1px solid #C8BAA9;
+    border-top: 5px solid var(--model-color);
+
+    border-radius: 4px;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.model-card:nth-child(2) {
+    --model-color: #B17A2D;
+}
+
+.model-card:nth-child(3) {
+    --model-color: #687B97;
+}
+
+.model-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.model-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.model-index {
+    font-size: 34px;
+    font-weight: 750;
+    color: var(--model-color);
+}
+
+.model-type {
+    font-size: 9px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    color: #6C655E;
+}
+
+.model-card h3 {
+    font-size: clamp(21px, 2vw, 28px);
+    font-weight: 800;
+    color: var(--model-color);
+
+    margin-top: 20px;
+
+    overflow-wrap: anywhere;
+}
+
+.model-card h4 {
+    margin: 10px 0;
+    min-height: 50px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #343A43;
+}
+
+.model-card p {
+    color: #676B73;
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+.model-pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin-top: auto;
+
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.model-pipeline span {
+    padding: 6px 9px;
+
+    background: #E4E0D9;
+    color: #4D5057;
+
+    border-radius: 3px;
+}
+
+.model-card.proposed-model {
+    --model-color: #7964AF;
+
+    background: #E3DAEF;
+    border-color: #B6A4D1;
+    border-top-color: #7964AF;
+}
+
+.proposed-model .model-type {
+    color: #69528F;
+}
+
+.proposed-model .model-pipeline span {
+    background: #D1C4E6;
+    color: #604D89;
+}
+
+
+/* =========================================
+   SPARSE MIXER TRANSFORMER SECTION
+========================================= */
+
+.smt-section {
+    background: #E6DFF0;
+}
+
+.smt-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.smt-content .eyebrow {
+    color: #69528F;
+}
+
+.smt-content h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+
+    color: #604D83;
+}
+
+.smt-content > p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #665E78;
+
+    margin: 20px 0;
+}
+
+.smt-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+
+    margin-top: 30px;
+}
+
+.smt-details > div {
+    padding: 15px;
+
+    background: #F0EAF6;
+    border-left: 3px solid #7964AF;
+    border-bottom: 1px solid #CFC3E2;
+}
+
+.smt-details strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    color: #675192;
+}
+
+.smt-details small {
+    font-size: 11px;
+    color: #756887;
+}
+
+.smt-visual {
+    padding: 30px;
+
+    background: #D8CDE9;
+
+    border: 1px solid #B7A8D0;
+    border-radius: 5px;
+
+    box-shadow: 0 15px 35px rgba(91, 71, 129, 0.12);
+}
+
+.smt-visual-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: #5E497F;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   SMT PATCH ARCHITECTURE
+========================================= */
+
+.patch-architecture {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+
+    gap: 20px;
+    padding: 45px 0;
+}
+
+.patch-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.patch {
+    aspect-ratio: 1;
+
+    background: #B6A9CD;
+    border: 1px solid #A597C0;
+
+    border-radius: 2px;
+}
+
+.active-patch {
+    background: #7964AF;
+    animation: sparseActivation 2.5s ease-in-out infinite;
+}
+
+.architecture-arrow {
+    color: #7964AF;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    animation: subtleFloat 3s ease-in-out infinite;
+}
+
+.feature-bars {
+    height: 180px;
+
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+
+    padding-bottom: 5px;
+
+    border-bottom: 2px solid #A69ABF;
+}
+
+.feature-bars span {
+    flex: 1;
+    height: var(--bar-height);
+
+    background: linear-gradient(
+        0deg,
+        #7964AF,
+        #AA9ACA
+    );
+
+    border-radius: 3px 3px 0 0;
+
+    transform-origin: bottom;
+
+    animation: featureMovement 2s ease-in-out infinite;
+}
+
+.smt-visual-labels {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+
+    color: #655188;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   RESEARCH METHODOLOGY
+========================================= */
+
+.methodology-section {
+    background: #E2E6EB;
+}
+
+.methodology-flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.flow-step {
+    position: relative;
+
+    padding: 30px;
+
+    background: #F4F6F8;
+
+    border: 1px solid #C4CDD8;
+    border-top: 3px solid #A4512D;
+
+    transition: background 0.3s ease,
+                transform 0.3s ease;
+}
+
+.flow-step:hover {
+    transform: translateY(-5px);
+    background: #EADFD3;
+}
+
+.flow-step > span {
+    color: #A4512D;
+
+    font-size: 40px;
+    font-weight: 800;
+}
+
+.flow-step h3 {
+    color: #343A43;
+
+    font-size: 18px;
+    font-weight: 750;
+
+    margin: 10px 0;
+}
+
+.flow-step p {
+    color: #646B75;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   AUTOMOTIVE APPLICATION SECTION
+========================================= */
+
+.automotive-application {
+    background: #D5DBE3;
+}
+
+.application-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.application-content .eyebrow {
+    color: #A4512D;
+}
+
+.application-content h2 {
+    font-size: clamp(34px, 4vw, 55px);
+
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.15;
+
+    color: #30343B;
+}
+
+.application-content h2 span {
+    color: #A4512D;
+}
+
+.application-content > p {
+    color: #5E6671;
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    margin: 22px 0;
+}
+
+.application-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid #BBC0C8;
+}
+
+.application-feature > span {
+    color: #A4512D;
+
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.application-feature h3 {
+    color: #343A43;
+    font-size: 17px;
+}
+
+.application-feature p {
+    color: #646B75;
+    font-size: 13px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   AUTOMOTIVE VIDEO CARD
+========================================= */
+
+.application-video-card {
+    background: #F0F1F3;
+
+    border: 1px solid #ADB2BA;
+    border-radius: 5px;
+
+    box-shadow: 0 20px 45px rgba(37, 44, 53, 0.14);
+
+    overflow: hidden;
+}
+
+.application-video-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding: 18px 20px;
+
+    background: #C6CBD3;
+
+    color: #343A43;
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.application-video-header span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.application-video-screen {
+    background: #252C35;
+}
+
+.application-video-screen video,
+.application-video-screen img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    display: block;
+
+    object-fit: contain;
+}
+
+.application-video-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 20px;
+}
+
+.application-video-footer small {
+    display: block;
+
+    color: #A4512D;
+
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.application-video-footer strong {
+    color: #343A43;
+    font-size: 17px;
+}
+
+.application-video-footer > span {
+    font-size: 11px;
+    color: #646B75;
+}
+
+
+/* =========================================
+   ADMIN AND USER PORTAL SECTION
+========================================= */
+
+.access-section {
+    background: #EDE5D9;
+}
+
+.access-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.access-card {
+    position: relative;
+
+    padding: 40px;
+
+    border: 1px solid #B5C4D6;
+    border-radius: 5px;
+
+    overflow: hidden;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.access-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.admin-access {
+    background: #D5DEEA;
+
+    border-color: #AABBD0;
+    border-top: 5px solid #5478A7;
+}
+
+.user-access {
+    background: #E2D0BD;
+
+    border-color: #C8B199;
+    border-top: 5px solid #A4512D;
+}
+
+.access-number {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    color: #6D6258;
+}
+
+.access-card h3 {
+    color: #30343B;
+
+    font-size: 33px;
+    font-weight: 800;
+
+    margin: 12px 0;
+}
+
+.access-card p {
+    font-size: 15px;
+    color: #5E6269;
+    line-height: 1.9;
+
+    margin-bottom: 22px;
+}
+
+.access-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+}
+
+.application-list div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid rgba(75, 65, 55, 0.16);
+
+    color: #4F535A;
+
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.application-list span {
+    color: #A4512D;
+    font-weight: 800;
+}
+
+.admin-access .btn-primary {
+    background: #41638E;
+    border-color: #41638E;
+}
+
+.admin-access .btn-primary:hover {
+    background: #304E75;
+}
+
+
+/* =========================================
+   MEDIA FALLBACK VISUALS
+========================================= */
+
+.tread-placeholder,
+.video-placeholder {
+    min-height: 230px;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 30px;
+
+    background: radial-gradient(
+        circle at center,
+        #D1D6DF,
+        #8F9BAA
+    );
+
+    color: #30343B;
+
+    text-align: center;
+}
+
+.css-tyre {
+    width: 150px;
+    height: 150px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    border: 16px dashed #343A43;
+
+    background: radial-gradient(
+        circle,
+        #CED4DC 0%,
+        #8994A3 16%,
+        #DDE1E7 17%,
+        #A2ABB8 38%,
+        #4D5663 39%,
+        #252C35 68%
+    );
+
+    box-shadow:
+        0 0 0 8px #515B68,
+        0 10px 30px rgba(34, 52, 75, 0.25);
+
+    animation: tyreRotation 14s linear infinite;
+}
+
+.video-placeholder {
+    min-height: 350px;
+}
+
+.video-placeholder p {
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.video-placeholder small {
+    font-size: 11px;
+}
+
+
+/* =========================================
+   MULTIMEDIA REFERENCES
+========================================= */
+
+.media-credits {
+    padding: 20px 0;
+
+    background: #E2DBD1;
+
+    color: #6D6359;
+
+    font-size: 12px;
+}
+
+.media-credits summary {
+    font-weight: 700;
+}
+
+.media-credits p {
+    margin: 10px 0;
+}
+
+.media-credits a {
+    color: #854323;
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - LARGE SCREENS
+========================================= */
+
+@media (max-width: 1250px) {
+
+    .automotive-panel {
+        width: 265px;
+        right: 4%;
+    }
+
+    .automotive-content h1 {
+        font-size: clamp(46px, 5.5vw, 75px);
+    }
+
+    .model-card {
+        padding: 22px;
+    }
+
+    .stat-item {
+        padding: 25px 18px;
+        gap: 12px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .statistics-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-item {
+        border-bottom: 1px solid #BEAA96;
+    }
+
+    .stat-item:nth-child(2n) {
+        border-right: none;
+    }
+
+    .model-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .research-layout,
+    .smt-layout,
+    .application-layout {
+        gap: 35px;
+    }
+}
+
+@media (max-width: 950px) {
+
+    .automotive-panel {
+        display: none;
+    }
+
+    .automotive-content h1,
+    .automotive-content h2,
+    .automotive-description {
+        max-width: 100%;
+    }
+
+    .automotive-hero {
+        min-height: 720px;
+    }
+
+    .automotive-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(26, 30, 37, 0.94),
+            rgba(26, 30, 37, 0.55)
+        );
+    }
+
+    .research-layout,
+    .smt-layout,
+    .application-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .methodology-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .condition-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .automotive-content {
+        padding: 45px 0 100px;
+    }
+
+    .automotive-content h1 {
+        font-size: clamp(38px, 9vw, 50px);
+        letter-spacing: -1.5px;
+    }
+
+    .automotive-content h2 {
+        font-size: 17px;
+    }
+
+    .automotive-description {
+        font-size: 14px;
+    }
+
+    .automotive-reference {
+        flex-wrap: wrap;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .automotive-intro {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .automotive-bottom {
+        justify-content: center;
+    }
+
+    .automotive-bottom > span {
+        display: none;
+    }
+
+    .automotive-tags {
+        gap: 7px;
+    }
+
+    .automotive-tags span {
+        font-size: 8px;
+    }
+
+    .statistics-layout,
+    .condition-grid,
+    .model-grid,
+    .methodology-flow,
+    .access-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-item {
+        border-right: none;
+    }
+
+    .condition-content p {
+        min-height: auto;
+    }
+
+    .laboratory-screen img {
+        height: 300px;
+    }
+
+    .laboratory-metrics {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .laboratory-caption strong {
+        font-size: 18px;
+    }
+
+    .laboratory-header {
+        font-size: 8px;
+        padding: 15px;
+    }
+
+    .access-card {
+        padding: 25px;
+    }
+
+    .smt-visual {
+        padding: 18px;
+    }
+
+    .smt-details {
+        gap: 10px;
+    }
+
+    .smt-details strong {
+        font-size: 22px;
+    }
+
+    .feature-bars {
+        height: 110px;
+    }
+
+    .patch-architecture {
+        gap: 10px;
+    }
+
+    .smt-visual-header {
+        font-size: 8px;
+    }
+
+    .application-video-footer strong {
+        font-size: 14px;
+    }
+}

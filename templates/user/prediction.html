@@ -1,0 +1,44 @@
+{% extends 'user/base.html' %}
+{% block title %}Tyre Condition Prediction | TyreTreadVision{% endblock %}
+{% block content %}
+<section class="dashboard-intro"><div><span class="eyebrow">FLEET / VISUAL INSPECTION</span><h1>Tyre Condition Prediction</h1><p>Upload a clear tyre tread photograph, choose a trained classifier and save your inspection.</p></div></section>
+<section class="dashboard-panel"><h2>Available classification models</h2>
+<div class="inspection-grid model-readiness">
+{% for name in expected_models %}
+<article class="inspection-result"><h3>{{ name }}</h3><p>{{ model_names[name] }}</p>
+{% if name in (models|map(attribute='name')|list) %}<span class="account-status status-approved">Ready for prediction</span>{% else %}<span class="account-status status-pending">Training required</span>{% endif %}</article>
+{% endfor %}</div></section>
+<section class="dashboard-panel"><h2>New inspection</h2>{% if models %}<form method="post" enctype="multipart/form-data" class="inspection-form" id="tyre-inspection-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="inspection-grid"><label>Vehicle registration / ID<input name="vehicle_id" maxlength="100" placeholder="Enter vehicle identifier" required></label><label>Tyre position<select name="position" required>{% for pos in ['Front Left','Front Right','Rear Left','Rear Right','Other'] %}<option>{{ pos }}</option>{% endfor %}</select></label><label>Classification model<select name="model" required><option value="" disabled selected>Select classification model</option><option value="all" {% if models|length != expected_models|length %}disabled{% endif %}>All Models (QDA, NC, GP, SparseMixELM)</option>{% for name in expected_models %}<option value="{{ name }}" {% if name not in (models|map(attribute='name')|list) %}disabled{% endif %}>{{ name }} — {{ model_names[name] }}</option>{% endfor %}</select></label><label>Tyre photograph (max 100 MB)<input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/bmp,image/tiff" required></label></div><p id="upload-status" class="section-footnote" role="status" aria-live="polite"></p><button class="btn btn-primary" type="submit"><span class="button-label">Analyze tyre condition &rarr;</span></button></form>
+<script>
+(function () {
+  const form = document.getElementById('tyre-inspection-form');
+  if (!form) return;
+  const fileInput = form.querySelector('input[type="file"]');
+  const status = document.getElementById('upload-status');
+  const submitButton = form.querySelector('button[type="submit"]');
+  const label = submitButton.querySelector('.button-label');
+  form.addEventListener('submit', function (event) {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/bmp', 'image/tiff', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      event.preventDefault();
+      status.textContent = 'Unsupported file. Please upload JPG, PNG, BMP, TIFF or WebP.';
+      return;
+    }
+    if (file.size > 100 * 1024 * 1024) {
+      event.preventDefault();
+      status.textContent = 'Image exceeds the 100 MB upload limit.';
+      return;
+    }
+    status.textContent = 'Validating tyre image...';
+    submitButton.disabled = true;
+    label.textContent = 'Validation in progress...';
+  });
+})();
+</script>{% else %}<p>No trained models are available yet. The administrator must complete Feature Extraction and Model Training.</p>{% endif %}<p class="section-footnote">{{ disclaimer }}</p></section>
+{% if result %}<section class="dashboard-management-banner"><div><span class="eyebrow">INSPECTION RESULT / {{ result.vehicle_id }}</span><h2>{{ result.condition }}</h2><p>{{ result.guidance_title }} · {{ result.position }}</p></div><span class="account-status status-approved">Saved to history</span></section>
+<section class="dashboard-panel"><h2>Original and processed image</h2><div class="inspection-images">{% for kind in ['original','processed'] %}<figure><img src="{{ url_for('user.inspection_image',prediction_id=result.id,kind=kind) }}" alt="{{ kind }} tyre image"><figcaption>{{ kind|title }}{% if kind=='processed' %} · 224 × 224{% endif %}</figcaption></figure>{% endfor %}</div></section>
+<section class="dashboard-panel"><h2>Model predictions</h2><div class="table-responsive"><table class="inspection-table"><thead><tr><th>Selected model</th><th>Predicted tyre condition</th><th>Held-out test accuracy</th></tr></thead><tbody>{% for m in result.results %}<tr><td>{{ m.model }}</td><td class="condition-{{ m.condition|lower }}">{{ m.condition }}</td><td>{{ '%.2f'|format(m.accuracy*100) }}%</td></tr>{% endfor %}</tbody></table></div><div class="inspection-grid">{% for m in result.results %}<article class="inspection-result"><h3>{{ m.model }}</h3><strong class="condition-{{ m.condition|lower }}">{{ m.condition }}</strong><p>{{ m.score_type }}</p><table class="inspection-table"><tbody>{% for name, score in m.scores.items() %}<tr><th>{{ name }}</th><td>{{ '%.4f'|format(score) }}</td></tr>{% endfor %}</tbody></table><p>Historical test accuracy: {{ '%.2f'|format(m.accuracy*100) }}%</p><p>{{ m.guidance }}</p></article>{% endfor %}</div><p class="section-footnote">When several models are selected, the displayed summary uses the most conservative predicted category, not a calibrated ensemble. Scores are not comparable across model types.</p></section>
+<section class="dashboard-panel"><h2>Maintenance guidance</h2><p>{{ result.guidance }}</p><p class="section-footnote">{{ disclaimer }}</p><div class="access-buttons"><a class="btn btn-primary" href="{{ url_for('user.inspection_module',section='prediction-history') }}">View history</a><a class="btn btn-outline" href="{{ url_for('user.inspection_module',section='maintenance') }}">Maintenance inferences</a></div></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,442 @@
+{% extends "admin/base.html" %}
+
+
+{% block research_content %}
+
+
+
+
+
+{% if data %}
+
+
+<!-- MODEL TRAINING STATISTICS -->
+
+<section class="dashboard-metrics">
+
+    <article class="metric-card metric-blue">
+
+        <small>TRAINED MODELS</small>
+
+        <strong>{{ data.completed_models }}/4</strong>
+
+    </article>
+
+    <article class="metric-card metric-violet">
+
+        <small>TRAINING FEATURES</small>
+
+        <strong>{{ data.train_count }}</strong>
+
+    </article>
+
+    <article class="metric-card metric-amber">
+
+        <small>TESTING FEATURES</small>
+
+        <strong>{{ data.test_count }}</strong>
+
+    </article>
+
+    <article class="metric-card metric-coral">
+
+        <small>TOTAL EXECUTION TIME</small>
+
+        <strong class="metric-text">
+
+            {{ data.total_seconds }} s
+
+        </strong>
+
+    </article>
+
+</section>
+
+
+<!-- INDIVIDUAL MODEL RESULTS -->
+
+<section class="dashboard-section">
+
+    <div class="dashboard-section-heading">
+
+        <span class="eyebrow">
+
+            CLASSIFICATION RESULTS
+
+        </span>
+
+        <h2>Trained Model Performance</h2>
+
+    </div>
+
+    <div class="pipeline-grid">
+
+        {% for model in data.models %}
+
+        <article class="pipeline-card">
+
+            <div class="pipeline-top">
+
+                <span class="pipeline-number">
+
+                    0{{ loop.index }}
+
+                </span>
+
+                {% if model.status == 'completed' %}
+
+                <span class="account-status status-approved">
+
+                    Trained
+
+                </span>
+
+                {% else %}
+
+                <span class="account-status status-rejected">
+
+                    Failed
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+            <h3>{{ model.name }}</h3>
+
+            <p>{{ model.full_name }}</p>
+
+
+            {% if model.status == 'completed' %}
+
+            <div class="research-score">
+
+                <small>TEST ACCURACY</small>
+
+                <strong>
+
+                    {{ "%.2f"|format(model.accuracy * 100) }}%
+
+                </strong>
+
+            </div>
+
+            <p>
+
+                Macro F1-Score:
+
+                {{ "%.2f"|format(model.f1 * 100) }}%
+
+            </p>
+
+            <p>
+
+                Macro ROC AUC: {{ "%.4f"|format(model.macro_auc) if model.macro_auc is defined else "Not generated" }}
+            </p><p>
+                Training Duration:
+
+                {{ model.training_seconds }} seconds
+
+            </p>
+
+            {% else %}
+
+            <p class="training-failed">
+
+                {{ model.error }}
+
+            </p>
+
+            {% endif %}
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- PERFORMANCE METRICS TABLE -->
+
+<section class="dashboard-panel">
+
+    <h2>Classification Performance Metrics</h2>
+
+    <div class="table-responsive">
+
+        <table class="data-table research-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Model</th>
+
+                    <th>Training Samples</th>
+
+                    <th>Testing Samples</th>
+
+                    <th>Accuracy</th>
+
+                    <th>Precision</th>
+
+                    <th>Recall</th>
+
+                    <th>F1-Score</th>
+
+                    <th>Training Time</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for model in data.models %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>{{ model.name }}</strong>
+
+                    </td>
+
+                    <td>{{ model.train_samples }}</td>
+
+                    <td>{{ model.test_samples }}</td>
+
+
+                    {% if model.status == 'completed' %}
+
+                    <td>
+
+                        {{ "%.2f"|format(
+                            model.accuracy * 100
+                        ) }}%
+
+                    </td>
+
+                    <td>
+
+                        {{ "%.2f"|format(
+                            model.precision * 100
+                        ) }}%
+
+                    </td>
+
+                    <td>
+
+                        {{ "%.2f"|format(
+                            model.recall * 100
+                        ) }}%
+
+                    </td>
+
+                    <td>
+
+                        {{ "%.2f"|format(
+                            model.f1 * 100
+                        ) }}%
+
+                    </td>
+
+                    <td>
+
+                        {{ model.training_seconds }} s
+
+                    </td>
+
+                    <td class="training-success">
+
+                        Completed
+
+                    </td>
+
+
+                    {% else %}
+
+                    <td colspan="5">Not Available</td>
+
+                    <td class="training-failed">
+
+                        Failed
+
+                    </td>
+
+                    {% endif %}
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="section-footnote">
+
+        Precision, Recall and F1-Score use macro
+        averaging across the three target classes.
+
+    </p>
+
+</section>
+
+
+<!-- CLASS-WISE CLASSIFICATION REPORT -->
+
+{% for model in data.models %}
+
+{% if model.status == 'completed' %}
+
+<section class="dashboard-panel">
+
+    <h2>{{ model.name }} Classification Report</h2>
+
+    <div class="table-responsive">
+
+        <table class="data-table research-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Target Class</th>
+
+                    <th>Precision</th>
+
+                    <th>Recall</th>
+
+                    <th>F1-Score</th>
+
+                    <th>Support</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for name in data.target_classes %}
+
+                {% set report = model.classification_report[name] %}
+
+                <tr>
+
+                    <td>{{ name }}</td>
+
+                    <td>
+
+                        {{ "%.4f"|format(report.precision) }}
+
+                    </td>
+
+                    <td>
+
+                        {{ "%.4f"|format(report.recall) }}
+
+                    </td>
+
+                    <td>
+
+                        {{ "%.4f"|format(report["f1-score"]) }}
+
+                    </td>
+
+                    <td>{{ report.support }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+{% if model.warnings %}
+
+<section class="dashboard-panel">
+
+    <h3>{{ model.name }} Training Warnings</h3>
+
+    {% for warning in model.warnings %}
+
+    <p>{{ warning }}</p>
+
+    {% endfor %}
+
+</section>
+
+{% endif %}
+
+{% endfor %}
+
+
+<!-- TRAINED MODEL ARTIFACTS -->
+
+<section class="dashboard-panel">
+
+    <h2>Saved Classification Models</h2>
+
+    <div class="table-responsive">
+
+        <table class="data-table research-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Model</th>
+
+                    <th>Saved File</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for model in data.models %}
+
+                {% if model.status == 'completed' %}
+
+                <tr>
+
+                    <td>{{ model.name }}</td>
+
+                    <td>{{ model.model_file }}</td>
+
+                </tr>
+
+                {% endif %}
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+{% endif %}
+
+
+{% endblock %}

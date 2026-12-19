@@ -1,0 +1,204 @@
+{% extends "admin/base.html" %}
+
+
+{% block research_content %}
+
+
+<!-- PREPROCESSING CONFIGURATION -->
+
+
+
+
+{% if data %}
+<section class="dashboard-metrics">
+
+    <article class="metric-card metric-blue">
+
+        <small>INPUT IMAGES</small>
+
+        <strong>{{ data.input_count }}</strong>
+
+    </article>
+
+    <article class="metric-card metric-violet">
+
+        <small>PROCESSED IMAGES</small>
+
+        <strong>{{ data.processed_count }}</strong>
+
+    </article>
+
+    <article class="metric-card metric-amber">
+
+        <small>IMAGE RESOLUTION</small>
+
+        <strong class="metric-text">
+
+            {{ data.image_width }} × {{ data.image_height }}
+
+        </strong>
+
+    </article>
+
+    <article class="metric-card metric-coral">
+
+        <small>OPERATIONS</small>
+
+        <strong>
+            3
+        </strong>
+
+    </article>
+
+</section>
+
+
+<!-- ORIGINAL AND PREPROCESSED IMAGES -->
+
+<section class="dashboard-section">
+
+    <div class="dashboard-section-heading">
+
+        <span class="eyebrow">
+            COMPUTER VISION ANALYSIS
+        </span>
+
+        <h2>Original and Preprocessed Images</h2>
+
+    </div>
+
+    <div class="research-comparison-grid">
+
+        {% for name, image_id in data.samples.items() %}
+
+        <article class="research-image-card">
+
+            <div class="research-image-header">
+
+                <strong>{{ name }}</strong>
+
+                <span>Image Comparison</span>
+
+            </div>
+
+            <div class="research-image-pair">
+
+                <figure>
+
+                    {% if original_available %}
+                    <img src="{{ url_for(
+                        'admin.research_image',
+                        image_type='original',
+                        image_id=image_id
+                    ) }}"
+                         alt="Original {{ name }} image">
+
+                    {% else %}<p class="section-footnote">Original image not included in archive.</p>{% endif %}
+                    <figcaption>
+
+                        Original Image (if present)
+
+                    </figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <img src="{{ url_for(
+                        'admin.research_image',
+                        image_type='processed',
+                        image_id=image_id
+                    ) }}"
+                         alt="Processed {{ name }} image">
+
+                    <figcaption>
+
+                        Preprocessed Image
+
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-panel">
+
+    <h2>Preprocessing Results</h2>
+
+    <div class="table-responsive">
+
+        <table class="data-table research-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Image</th>
+
+                    <th>Class</th>
+
+                    <th>Original Size</th>
+
+                    <th>Processed Size</th>
+
+                    <th>Minimum Pixel Value</th>
+
+                    <th>Maximum Pixel Value</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for record in data.records[:30] %}
+
+                <tr>
+
+                    <td>{{ record.filename }}</td>
+
+                    <td>{{ record.class_name }}</td>
+
+                    <td>
+                        {{ record.width }} × {{ record.height }}
+                    </td>
+
+                    <td>
+                        {{ record.processed_width }}
+                        × {{ record.processed_height }}
+                    </td>
+
+                    <td>
+                        {{ "%.4f"|format(record.normalized_min) }}
+                    </td>
+
+                    <td>
+                        {{ "%.4f"|format(record.normalized_max) }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+{% endif %}
+
+
+{% endblock %}

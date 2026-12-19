@@ -1,0 +1,194 @@
+{% extends "admin/base.html" %}
+
+
+{% block research_content %}
+
+
+{% if data %}
+<section class="dashboard-metrics">
+    <article class="metric-card metric-blue"><small>TOTAL DATASET IMAGES</small><strong>{{ data.total_count }}</strong><span>Complete image dataset</span></article>
+    {% for name, count in data.class_counts.items() %}
+    <article class="metric-card {{ ['metric-violet','metric-amber','metric-coral'][loop.index0] }}"><small>{{ name }} IMAGES</small><strong>{{ count }}</strong><span>Target class {{ data.class_mapping[name] }}</span></article>
+    {% endfor %}
+</section>
+
+<!-- TARGET CLASS SAMPLES -->
+
+<section class="dashboard-section">
+
+    <div class="dashboard-section-heading">
+
+        <span class="eyebrow">DATASET OBSERVATION</span>
+
+        <h2>Original Tyre Images</h2>
+
+    </div>
+
+    <div class="research-image-grid">
+
+        {% for name, count in data.class_counts.items() %}
+
+        <article class="research-image-card">
+
+            <div class="research-image-header">
+
+                <strong>{{ name }}</strong>
+
+                <span>{{ count }} Images</span>
+
+            </div>
+
+            {% if data.samples.get(name) and original_available %}
+
+            <img src="{{ url_for(
+                'admin.research_image',
+                image_type='original',
+                image_id=data.samples[name]
+            ) }}"
+                 alt="{{ name }} dataset sample">
+
+            {% else %}
+
+            <p>Original image not included. Restore the Dataset folder to view it.</p>
+
+            {% endif %}
+
+            <div class="research-image-footer">
+
+                Target Label: {{ data.class_mapping[name] }}
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- DATASET CLASS TABLE -->
+
+<section class="dashboard-panel">
+
+    <h2>Target Class Distribution</h2>
+
+    <div class="table-responsive">
+
+        <table class="data-table research-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Target Variable</th>
+
+                    <th>Class Name</th>
+
+                    <th>Numerical Label</th>
+
+                    <th>Image Count</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for name, count in data.class_counts.items() %}
+
+                <tr>
+
+                    <td>{{ data.target_column }}</td>
+
+                    <td>{{ name }}</td>
+
+                    <td>{{ data.class_mapping[name] }}</td>
+
+                    <td>{{ count }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- DATASET RECORDS -->
+
+<section class="dashboard-panel">
+
+    <h2>Dataset Image Records</h2>
+
+    <p class="section-footnote">
+
+        Displaying the first 30 dataset images. All records are used for processing.
+
+    </p>
+
+    <div class="table-responsive">
+
+        <table class="data-table research-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Image Name</th>
+
+                    <th>Condition</th>
+
+                    <th>Width</th>
+
+                    <th>Height</th>
+
+                    <th>Size (KB)</th>
+
+                    <th>Format</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for image in data.records[:30] %}
+
+                <tr>
+
+                    <td>{{ image.filename }}</td>
+
+                    <td>{{ image.class_name }}</td>
+
+                    <td>{{ image.width if image.width is not none else "—" }}</td>
+
+                    <td>{{ image.height if image.height is not none else "—" }}</td>
+
+                    <td>
+                        {{ "%.2f"|format(image.size_bytes / 1024) }}
+                    </td>
+
+                    <td>{{ image.extension }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+
+{% block title %}
+Fleet Registration | TyreTreadVision
+{% endblock %}
+
+{% block styles %}
+
+<link rel="stylesheet"
+      href="{{ url_for(
+          'static',
+          filename='css/auth.css'
+      ) }}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="auth-section registration-section">
+
+    <div class="auth-shell registration-shell">
+
+
+        <!-- AUTOMOTIVE VISUAL PANEL -->
+
+        <aside class="auth-visual">
+
+            <div class="auth-visual-background">
+
+                <img src="{{ url_for(
+                    'static',
+                    filename='images/tyre_hero.jpg'
+                ) }}"
+                alt=""
+                onerror="">
+
+            </div>
+
+            <div class="auth-visual-content">
+
+                <span class="auth-kicker">
+                    FLEET OPERATOR ENROLLMENT
+                </span>
+
+                <h1>
+                    Intelligent fleet operations
+                    begin here.
+                </h1>
+
+                <p>
+                    Register to access image-based
+                    tyre condition monitoring and
+                    maintenance intelligence.
+                </p>
+
+                <div class="enrollment-step">
+
+                    <span>01</span>
+
+                    <div>
+                        <strong>Create Account</strong>
+                        <small>
+                            Submit your fleet credentials.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="enrollment-step">
+
+                    <span>02</span>
+
+                    <div>
+                        <strong>Account Approval</strong>
+                        <small>
+                            Administrator reviews your account.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="enrollment-step">
+
+                    <span>03</span>
+
+                    <div>
+                        <strong>Access Platform</strong>
+                        <small>
+                            Begin tyre condition inspections.
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="auth-visual-footer">
+                TYRETREADVISION / RESEARCH PORTAL
+            </div>
+
+        </aside>
+
+
+        <!-- REGISTRATION FORM -->
+
+        <div class="auth-form-panel">
+
+            <div class="auth-heading">
+
+                <span class="eyebrow">
+                    NEW FLEET ACCOUNT
+                </span>
+
+                <h2>Fleet Registration</h2>
+
+                <p>
+                    Provide your personal and professional
+                    fleet information.
+                </p>
+
+            </div>
+
+
+            {% if errors %}
+
+            <div class="form-errors" role="alert">
+
+                <strong>
+                    Please correct the following:
+                </strong>
+
+                <ul>
+
+                    {% for error in errors %}
+
+                    <li>{{ error }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+
+            <form action="{{ url_for('auth.register') }}"
+                  method="POST"
+                  class="auth-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+
+                <div class="form-section-title">
+
+                    <span>01</span>
+
+                    Personal &amp; Fleet Information
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    {% for field in fields %}
+
+
+                    <div class="form-group
+                        {% if field.type == 'textarea' %}
+                        full-width
+                        {% endif %}">
+
+                        <label for="{{ field.name }}">
+
+                            {{ field.label }}
+
+                            <span>*</span>
+
+                        </label>
+
+
+                        {% if field.type == 'select' %}
+
+                        <select name="{{ field.name }}"
+                                id="{{ field.name }}"
+                                required>
+
+                            <option value=""
+                                    disabled
+                                    {% if not values.get(field.name) %}
+                                    selected
+                                    {% endif %}>
+                                Select {{ field.label }}
+                            </option>
+
+                            {% for option in field.options %}
+
+                            <option value="{{ option }}"
+                                {% if values.get(field.name) == option %}
+                                selected
+                                {% endif %}>
+
+                                {{ option }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+
+                        {% elif field.type == 'textarea' %}
+
+                        <textarea name="{{ field.name }}"
+                                  id="{{ field.name }}"
+                                  rows="3"
+                                  maxlength="500"
+                                  placeholder="{{ field.placeholder }}"
+                                  required>{{ values.get(field.name, '') }}</textarea>
+
+
+                        {% elif field.type == 'number' %}
+
+                        <input type="number"
+                               name="{{ field.name }}"
+                               id="{{ field.name }}"
+                               min="{{ field.min }}"
+                               max="{{ field.max }}"
+                               step="1"
+                               value="{{ values.get(field.name, '') }}"
+                               placeholder="{{ field.placeholder }}"
+                               required>
+
+
+                        {% else %}
+
+                        <input type="{{ field.type }}"
+                               name="{{ field.name }}"
+                               id="{{ field.name }}"
+                               maxlength="254"
+                               value="{{ values.get(field.name, '') }}"
+                               placeholder="{{ field.placeholder }}"
+                               required>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+                <div class="form-section-title">
+
+                    <span>02</span>
+
+                    Account Security
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password <span>*</span>
+                        </label>
+
+                        <input type="password"
+                               name="password"
+                               id="password"
+                               minlength="10"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               placeholder="Create password"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="confirm_password">
+                            Confirm Password <span>*</span>
+                        </label>
+
+                        <input type="password"
+                               name="confirm_password"
+                               id="confirm_password"
+                               minlength="10"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               placeholder="Confirm password"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <p class="form-help">
+                    Password must contain at least 10 characters.
+                </p>
+
+
+                <div class="approval-notice">
+
+                    <strong>Administrator Approval Required</strong>
+
+                    <p>
+                        Your account will remain pending
+                        until an administrator approves
+                        your registration.
+                    </p>
+
+                </div>
+
+
+                <button type="submit"
+                        class="auth-submit">
+
+                    Submit Registration
+
+                    <span>&rarr;</span>
+
+                </button>
+
+
+                <p class="auth-switch">
+
+                    Already registered?
+
+                    <a href="{{ url_for('auth.login') }}">
+                        Login here
+                    </a>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,672 @@
+/* =========================================
+   AUTHENTICATION PAGE LAYOUT
+========================================= */
+
+.auth-section {
+    padding: 55px 4%;
+    background:
+        linear-gradient(135deg, #D8DDE5, #E8D8C7);
+}
+
+.auth-shell {
+    width: min(1380px, 100%);
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+
+    background: #F6F2EC;
+
+    border: 1px solid #BAADA0;
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(48, 52, 59, 0.15);
+}
+
+.login-shell {
+    max-width: 1100px;
+    grid-template-columns: 1fr 1fr;
+    min-height: 680px;
+}
+
+
+/* =========================================
+   AUTOMOTIVE VISUAL PANEL
+========================================= */
+
+.auth-visual {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    min-width: 0;
+
+    background: #343A43;
+    color: #FFFFFF;
+
+    padding: 45px 35px;
+
+    overflow: hidden;
+}
+
+.auth-visual-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        url("../images/tyre_hero.jpg")
+        center / cover no-repeat,
+        #343A43;
+}
+
+.auth-visual-background img {
+    display: none;
+}
+
+.auth-visual::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            155deg,
+            rgba(30, 35, 42, 0.97),
+            rgba(48, 54, 64, 0.78),
+            rgba(38, 42, 49, 0.91)
+        );
+}
+
+.auth-kicker {
+    display: inline-block;
+
+    color: #E3B48D;
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2px;
+
+    padding-bottom: 14px;
+
+    border-bottom: 2px solid #DBA77D;
+}
+
+.auth-visual h1 {
+    font-size: clamp(30px, 3.2vw, 47px);
+    font-weight: 750;
+    line-height: 1.18;
+    letter-spacing: -1.5px;
+
+    margin: 28px 0 20px;
+
+    animation: revealContent 0.8s ease both;
+}
+
+.auth-visual p {
+    color: #DFE1E5;
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.auth-visual-footer {
+    margin-top: 45px;
+    padding-top: 20px;
+
+    border-top: 1px solid #85878D;
+
+    color: #C9CBD0;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================
+   ENROLLMENT WORKFLOW
+========================================= */
+
+.enrollment-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    padding: 23px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.enrollment-step > span {
+    color: #DBA77D;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.enrollment-step strong {
+    display: block;
+    font-size: 15px;
+}
+
+.enrollment-step small {
+    display: block;
+    margin-top: 4px;
+
+    font-size: 12px;
+    color: #CACDD3;
+}
+
+
+/* =========================================
+   AUTHENTICATION FORM PANEL
+========================================= */
+
+.auth-form-panel {
+    padding: 45px;
+
+    min-width: 0;
+}
+
+.login-form-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-heading {
+    margin-bottom: 30px;
+}
+
+.auth-heading .eyebrow {
+    color: #A4512D;
+    margin-bottom: 10px;
+}
+
+.auth-heading h2 {
+    color: #343A43;
+
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.auth-heading p {
+    color: #6C7078;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    margin-bottom: 18px;
+
+    min-width: 0;
+}
+
+.form-grid .form-group {
+    margin-bottom: 0;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label,
+.role-fieldset legend {
+    color: #41454D;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-group label span {
+    color: #B84B55;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+
+    min-height: 46px;
+    padding: 11px 13px;
+
+    border: 1px solid #C5BFB7;
+    border-radius: 4px;
+
+    background: #FFFFFF;
+    color: #343A43;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #A4512D;
+
+    box-shadow: 0 0 0 3px rgba(164,81,45,0.13);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #84878D;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 0;
+    margin: 25px 0 20px;
+
+    border-bottom: 1px solid #CBBEB0;
+
+    color: #343A43;
+
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.form-section-title span {
+    background: #E4D2BF;
+    color: #854323;
+
+    padding: 3px 10px;
+
+    font-size: 12px;
+}
+
+.form-help {
+    color: #73767C;
+
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   CSS-ONLY ROLE SELECTION
+========================================= */
+
+.role-fieldset {
+    border: none;
+    margin-bottom: 25px;
+}
+
+.role-fieldset legend {
+    margin-bottom: 12px;
+}
+
+.role-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.role-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.role-option input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+}
+
+.role-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+
+    padding: 18px 14px;
+
+    border: 1px solid #C6C0B8;
+    border-radius: 5px;
+
+    background: #ECE7E0;
+
+    transition: 0.25s ease;
+}
+
+.role-card strong {
+    font-size: 13px;
+    color: #343A43;
+}
+
+.role-card small {
+    font-size: 10px;
+    color: #6C7078;
+}
+
+.role-icon {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: #D5DCE6;
+
+    border: 1px solid #BAC6D6;
+
+    color: #41638E;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    margin-bottom: 7px;
+}
+
+.role-option input:checked + .role-card {
+    background: #E6D4C2;
+    border-color: #A4512D;
+
+    box-shadow: inset 0 0 0 1px #A4512D;
+}
+
+.role-option input:checked + .role-card .role-icon {
+    background: #A4512D;
+    border-color: #A4512D;
+    color: #FFFFFF;
+}
+
+.role-option input:focus-visible + .role-card {
+    outline: 3px solid #7964AF;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   APPROVAL AND VALIDATION MESSAGES
+========================================= */
+
+.approval-notice {
+    background: #E9DECE;
+
+    border-left: 4px solid #B77A32;
+
+    padding: 17px;
+
+    margin: 22px 0;
+}
+
+.approval-notice strong {
+    color: #805326;
+    font-size: 13px;
+}
+
+.approval-notice p {
+    color: #776958;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.form-errors {
+    background: #F1DCDF;
+
+    border-left: 4px solid #BE535B;
+
+    padding: 16px 20px;
+    margin-bottom: 20px;
+
+    color: #943940;
+    font-size: 13px;
+}
+
+.form-errors ul {
+    padding-left: 18px;
+    margin-top: 7px;
+}
+
+
+/* =========================================
+   FORM BUTTONS
+========================================= */
+
+.auth-submit {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 22px;
+
+    border: 1px solid #A4512D;
+    border-radius: 4px;
+
+    background: #A4512D;
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 750;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.auth-submit:hover {
+    background: #743A22;
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(164,81,45,0.18);
+}
+
+.auth-submit span {
+    font-size: 22px;
+}
+
+.auth-switch {
+    text-align: center;
+    font-size: 13px;
+    color: #686C73;
+
+    margin-top: 20px;
+}
+
+.auth-switch a {
+    color: #A4512D;
+    font-weight: 750;
+    text-decoration: underline;
+}
+
+.auth-security-note {
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid #D0C7BD;
+
+    color: #77716B;
+    text-align: center;
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   ROTATING AUTOMOTIVE WHEEL
+========================================= */
+
+.login-visual-wheel {
+    display: grid;
+    place-items: center;
+
+    padding: 40px 0;
+}
+
+.wheel-outer {
+    width: 190px;
+    height: 190px;
+
+    border-radius: 50%;
+    border: 14px dashed #20252C;
+
+    background: #4A5059;
+
+    box-shadow:
+        0 0 0 8px #59616C,
+        0 0 0 11px #A6AAB0,
+        0 20px 40px rgba(0,0,0,0.3);
+
+    display: grid;
+    place-items: center;
+
+    animation: tyreRotation 18s linear infinite;
+}
+
+.wheel-inner {
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    border: 5px solid #B3B6BC;
+
+    background:
+        repeating-conic-gradient(
+            #B9BDC4 0deg 15deg,
+            #41464F 15deg 60deg
+        );
+
+    display: grid;
+    place-items: center;
+}
+
+.wheel-center {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    border: 5px solid #838A94;
+    background: #DBA77D;
+}
+
+.visual-specifications {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    text-align: center;
+}
+
+.visual-specifications div {
+    padding: 10px 3px;
+
+    border-top: 1px solid #85878D;
+}
+
+.visual-specifications strong {
+    display: block;
+    font-size: 23px;
+    color: #DBA77D;
+}
+
+.visual-specifications small {
+    font-size: 10px;
+    color: #D3D5D9;
+}
+
+
+/* =========================================
+   RESPONSIVE AUTHENTICATION
+========================================= */
+
+@media (max-width: 950px) {
+
+    .auth-shell,
+    .login-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visual {
+        padding: 35px;
+    }
+
+    .auth-visual h1 {
+        max-width: 650px;
+    }
+
+    .login-visual-wheel {
+        display: none;
+    }
+
+    .visual-specifications {
+        margin-top: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .auth-section {
+        padding: 25px 4%;
+    }
+
+    .auth-form-panel {
+        padding: 25px;
+    }
+
+    .auth-visual {
+        padding: 25px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-heading h2 {
+        font-size: 28px;
+    }
+
+    .role-card {
+        padding: 12px 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wheel-outer,
+    .auth-visual h1 {
+        animation: none;
+    }
+}

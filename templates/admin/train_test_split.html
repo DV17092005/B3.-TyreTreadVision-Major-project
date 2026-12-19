@@ -1,0 +1,218 @@
+{% extends "admin/base.html" %}
+
+
+{% block research_content %}
+
+
+
+
+
+{% if data %}
+
+
+<section class="dashboard-metrics">
+
+    <article class="metric-card metric-blue">
+
+        <small>TOTAL IMAGES</small>
+
+        <strong>{{ data.total_count }}</strong>
+
+    </article>
+
+    <article class="metric-card metric-violet">
+
+        <small>TRAINING IMAGES</small>
+
+        <strong>{{ data.train_count }}</strong>
+
+        <span>
+
+            {{ "%.2f"|format(data.train_percentage) }}%
+
+        </span>
+
+    </article>
+
+    <article class="metric-card metric-amber">
+
+        <small>TESTING IMAGES</small>
+
+        <strong>{{ data.test_count }}</strong>
+
+        <span>
+
+            {{ "%.2f"|format(data.test_percentage) }}%
+
+        </span>
+
+    </article>
+
+    <article class="metric-card metric-coral">
+
+        <small>RANDOM STATE</small>
+
+        <strong>{{ data.random_state }}</strong>
+
+    </article>
+
+</section>
+
+
+<section class="dashboard-panel">
+
+    <h2>Class-Wise Dataset Partition</h2>
+
+    <div class="table-responsive">
+
+        <table class="data-table research-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Condition Class</th>
+
+                    <th>Total Images</th>
+
+                    <th>Training Images</th>
+
+                    <th>Testing Images</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for name, counts in data.class_counts.items() %}
+
+                <tr>
+
+                    <td>{{ name }}</td>
+
+                    <td>{{ counts.total }}</td>
+
+                    <td>{{ counts.train }}</td>
+
+                    <td>{{ counts.test }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-panel">
+
+    <h2>Training Dataset Samples</h2>
+
+    <div class="table-responsive">
+
+        <table class="data-table research-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Image Name</th>
+
+                    <th>Condition</th>
+
+                    <th>Target Label</th>
+
+                    <th>Partition</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for record in data.train_records[:15] %}
+
+                <tr>
+
+                    <td>{{ record.filename }}</td>
+
+                    <td>{{ record.class_name }}</td>
+
+                    <td>{{ record.label }}</td>
+
+                    <td>Training</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-panel">
+
+    <h2>Testing Dataset Samples</h2>
+
+    <div class="table-responsive">
+
+        <table class="data-table research-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Image Name</th>
+
+                    <th>Condition</th>
+
+                    <th>Target Label</th>
+
+                    <th>Partition</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for record in data.test_records[:15] %}
+
+                <tr>
+
+                    <td>{{ record.filename }}</td>
+
+                    <td>{{ record.class_name }}</td>
+
+                    <td>{{ record.label }}</td>
+
+                    <td>Testing</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+{% endif %}
+
+
+{% endblock %}

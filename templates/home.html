@@ -1,0 +1,2273 @@
+<!-- =================================================
+     CINEMATIC AUTOMOTIVE HERO SECTION
+================================================== -->
+
+<section class="automotive-hero">
+
+
+    <!-- BACKGROUND VIDEO AND IMAGE -->
+
+    <div class="automotive-background">
+
+
+        {% if media.hero_video %}
+
+        <video class="automotive-video"
+               autoplay
+               muted
+               loop
+               playsinline
+               preload="metadata"
+
+               {% if media.hero_image %}
+
+               poster="{{ url_for(
+                   'static',
+                   filename='images/tyre_hero.jpg'
+               ) }}"
+
+               {% endif %}>
+
+            <source src="{{ url_for(
+                'static',
+                filename='videos/tyre_hero.mp4'
+            ) }}" type="video/mp4">
+
+        </video>
+
+        {% endif %}
+
+
+        {% if media.hero_image %}
+
+        <img class="automotive-poster"
+             src="{{ url_for(
+                 'static',
+                 filename='images/tyre_hero.jpg'
+             ) }}"
+             alt="Automotive tyre tread surface">
+
+        {% elif media.new_image %}
+
+        <img class="automotive-poster"
+             src="{{ url_for(
+                 'dataset_preview',
+                 class_name='NEW'
+             ) }}"
+             alt="New tyre tread dataset sample">
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- CINEMATIC OVERLAYS -->
+
+    <div class="automotive-overlay"></div>
+
+    <div class="automotive-grid"></div>
+
+
+    <!-- HERO CONTENT -->
+
+    <div class="container automotive-content">
+
+
+        <div class="automotive-intro">
+
+            <span class="automotive-marker"></span>
+
+            <span>
+
+                AUTOMOTIVE COMPUTER VISION
+
+            </span>
+
+        </div>
+
+
+        <div class="automotive-reference">
+
+            RESEARCH PLATFORM
+
+            <span></span>
+
+            VISION SYSTEM 01
+
+        </div>
+
+
+        <h1>
+
+            Intelligent Tyre
+
+            <br>
+
+            Condition
+
+            <br>
+
+            <span>Monitoring.</span>
+
+        </h1>
+
+
+        <div class="automotive-title-line"></div>
+
+
+        <h2>
+
+            {{ project_title }}
+
+        </h2>
+
+
+        <p class="automotive-description">
+
+            An intelligent image-based research framework
+            designed for vehicle fleet tyre tread condition
+            monitoring, sparse visual feature extraction
+            and machine learning-driven wear inferences.
+
+        </p>
+
+
+        <!-- ROLE-BASED HERO BUTTONS -->
+
+        <div class="automotive-actions">
+
+
+            {% if g.account %}
+
+
+                <a href="{{ url_for(
+                    g.account.role ~ '.dashboard'
+                ) }}"
+                   class="automotive-button">
+
+                    Open Dashboard
+
+                    <span>&rarr;</span>
+
+                </a>
+
+
+            {% else %}
+
+
+                <a href="{{ url_for(
+                    'auth.login',
+                    role='user'
+                ) }}"
+                   class="automotive-button">
+
+                    Access Platform
+
+                    <span>&rarr;</span>
+
+                </a>
+
+
+            {% endif %}
+
+
+            <a href="#research"
+               class="automotive-outline">
+
+                Discover Research
+
+            </a>
+
+
+        </div>
+
+
+        <div class="automotive-tags">
+
+            <span>COMPUTER VISION</span>
+
+            <span>SMT ARCHITECTURE</span>
+
+            <span>SPARSEMIXELM</span>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- FLOATING RESEARCH CONFIGURATION -->
+
+    <aside class="automotive-panel">
+
+
+        <div class="panel-heading">
+
+            <span class="panel-indicator"></span>
+
+            RESEARCH CONFIGURATION
+
+        </div>
+
+
+        <div class="panel-item">
+
+            <small>01 / VISUAL INPUT</small>
+
+            <strong>RGB Images</strong>
+
+        </div>
+
+
+        <div class="panel-item">
+
+            <small>02 / INPUT RESOLUTION</small>
+
+            <strong>
+
+                {{ image_width }} × {{ image_height }}
+
+            </strong>
+
+        </div>
+
+
+        <div class="panel-item">
+
+            <small>03 / PROPOSED MODEL</small>
+
+            <strong>SparseMixELM</strong>
+
+        </div>
+
+
+        <div class="panel-item">
+
+            <small>04 / TARGET VARIABLE</small>
+
+            <strong>Tyre Condition</strong>
+
+        </div>
+
+
+        <div class="panel-footer">
+
+            <span></span>
+
+            THREE-CLASS CLASSIFICATION
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- BOTTOM INFORMATION STRIP -->
+
+    <div class="automotive-bottom">
+
+
+        <span>
+
+            TYRETREADVISION
+
+            <b>/</b>
+
+            AUTOMOTIVE RESEARCH
+
+        </span>
+
+
+        <a href="#research">
+
+            SCROLL TO EXPLORE
+
+            <span>&darr;</span>
+
+        </a>
+
+
+        <span>
+
+            IMAGE INTELLIGENCE
+
+            <b>/</b>
+
+            01
+
+        </span>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================================
+     RESEARCH STATISTICS
+================================================== -->
+
+<section class="research-statistics">
+
+
+    <div class="container statistics-layout">
+
+
+        <div class="stat-item">
+
+            <strong>03</strong>
+
+            <div>
+
+                <h3>Target Classes</h3>
+
+                <p>Tyre Condition Categories</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-item">
+
+            <strong>04</strong>
+
+            <div>
+
+                <h3>Classification Models</h3>
+
+                <p>Comparative Learning</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-item">
+
+            <strong>SMT</strong>
+
+            <div>
+
+                <h3>Feature Extraction</h3>
+
+                <p>Sparse Visual Representation</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-item">
+
+            <strong>ELM</strong>
+
+            <div>
+
+                <h3>Proposed Learning</h3>
+
+                <p>Extreme Learning Machine</p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================================
+     RESEARCH OVERVIEW
+================================================== -->
+
+<section id="research"
+         class="section research-section">
+
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <span class="eyebrow">
+
+                02 / RESEARCH OVERVIEW
+
+            </span>
+
+
+            <h2>
+
+                Understanding tyre wear
+
+                <em>through visual intelligence.</em>
+
+            </h2>
+
+
+            <p>
+
+                A computer vision-based investigation of
+                vehicle fleet tyre tread conditions,
+                visual characteristics and surface deterioration.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="research-layout">
+
+
+            <!-- RESEARCH INFORMATION -->
+
+            <div class="research-copy">
+
+
+                <h3>Research Background</h3>
+
+                <p>
+
+                    Vehicle fleet operations require periodic
+                    tyre inspections to identify tread wear,
+                    surface deterioration and potentially unsafe
+                    conditions. Conventional visual inspection
+                    procedures may involve inconsistent
+                    observations and limited analytical support.
+
+                </p>
+
+
+                <h3>Problem Definition</h3>
+
+                <p>
+
+                    Manual tyre condition assessment can be
+                    influenced by inspection experience,
+                    environmental lighting and visual
+                    interpretation. An intelligent image-based
+                    framework can assist in identifying
+                    predefined tyre condition categories
+                    through extracted visual characteristics.
+
+                </p>
+
+
+                <h3>Proposed Research</h3>
+
+                <p>
+
+                    TyreTreadVision introduces a visual
+                    classification framework incorporating image
+                    preprocessing, Sparse Mixer Transformer
+                    feature extraction and multiple machine
+                    learning classification models.
+
+                    The proposed SparseMixELM architecture
+                    combines sparse visual representations
+                    with Extreme Learning Machine classification.
+
+                </p>
+
+
+                <div class="research-note">
+
+
+                    <strong>Research Objective</strong>
+
+
+                    <p>
+
+                        To develop an intelligent image-based
+                        tyre condition monitoring framework
+                        capable of classifying vehicle tyre
+                        tread conditions and supporting
+                        condition-based maintenance inferences.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ANIMATED RESEARCH LABORATORY -->
+
+            <div class="research-media motion-laboratory">
+
+
+                <div class="laboratory-header">
+
+
+                    <div>
+
+                        <span class="laboratory-status"></span>
+
+                        SURFACE OBSERVATION
+
+                    </div>
+
+
+                    <span>VISION LAB / 01</span>
+
+
+                </div>
+
+
+                <div class="laboratory-screen">
+
+
+                    {% if media.maintenance_gif %}
+
+
+                    <img class="laboratory-gif"
+                         src="{{ url_for(
+                             'static',
+                             filename='gifs/tyre_surface.gif'
+                         ) }}"
+                         alt="Animated tyre surface observation">
+
+
+                    {% endif %}
+
+
+                    {% if media.hero_image %}
+
+
+                    <img class="laboratory-still
+                         {% if media.maintenance_gif %}
+                         has-motion
+                         {% endif %}"
+
+                         src="{{ url_for(
+                             'static',
+                             filename='images/tyre_hero.jpg'
+                         ) }}"
+
+                         alt="Automotive tyre tread surface">
+
+
+                    {% elif media.new_image %}
+
+
+                    <img class="laboratory-still
+                         {% if media.maintenance_gif %}
+                         has-motion
+                         {% endif %}"
+
+                         src="{{ url_for(
+                             'dataset_preview',
+                             class_name='NEW'
+                         ) }}"
+
+                         alt="Tyre tread dataset sample">
+
+
+                    {% else %}
+
+
+                    <div class="tread-placeholder laboratory-still
+
+                        {% if media.maintenance_gif %}
+                        has-motion
+                        {% endif %}">
+
+                        <div class="css-tyre"></div>
+
+                        <p>Tyre Surface Visualization</p>
+
+                    </div>
+
+
+                    {% endif %}
+
+
+                    <div class="laboratory-overlay"></div>
+
+
+                    <div class="laboratory-caption">
+
+                        <span>VISUAL OBSERVATION</span>
+
+                        <strong>Tread Surface Structure</strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="laboratory-metrics">
+
+
+                    <div>
+
+                        <small>INPUT</small>
+
+                        <strong>Tyre Surface</strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>FEATURE TYPE</small>
+
+                        <strong>Visual Patches</strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>PROCESS</small>
+
+                        <strong>SMT</strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="laboratory-footer">
+
+                    <span>Automotive Visual Research</span>
+
+                    <span>FIG. 01</span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================================
+     TARGET CLASS SECTION
+================================================== -->
+
+<section id="conditions"
+         class="section conditions-section">
+
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <span class="eyebrow">
+
+                03 / DATASET CLASSIFICATION
+
+            </span>
+
+
+            <h2>Three Conditions. One Target.</h2>
+
+
+            <p>
+
+                The tyre image dataset is organized into
+                three classification categories. Target
+                labels are automatically identified from
+                their respective image dataset directories.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="condition-grid">
+
+
+            {% for item in classes %}
+
+
+            <article class="condition-card {{ item.style }}">
+
+
+                <div class="condition-image">
+
+
+                    {% if item.has_image %}
+
+
+                    <img src="{{ url_for(
+                        'dataset_preview',
+                        class_name=item.name
+                    ) }}"
+
+                    alt="{{ item.label }}"
+
+                    loading="lazy">
+
+
+                    {% else %}
+
+
+                    <div class="tread-placeholder">
+
+                        <div class="css-tyre"></div>
+
+                    </div>
+
+
+                    {% endif %}
+
+
+                    <span class="condition-number">
+
+                        {{ item.number }}
+
+                    </span>
+
+
+                </div>
+
+
+                <div class="condition-content">
+
+
+                    <span class="condition-label">
+
+                        TARGET CLASS {{ loop.index0 }}
+
+                    </span>
+
+
+                    <h3>{{ item.name }}</h3>
+
+
+                    <p>{{ item.description }}</p>
+
+
+                    <div class="condition-bottom">
+
+                        <span>Tyre_Condition</span>
+
+                        <strong>{{ item.label }}</strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <p class="section-footnote">
+
+            Class previews may show saved preprocessed samples when original images are unavailable. Dataset-based condition classification does
+            not replace physical tread-depth measurement
+            or professional tyre safety inspection.
+
+        </p>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================================
+     MACHINE LEARNING CLASSIFICATION MODELS
+================================================== -->
+
+<section id="models"
+         class="section models-section">
+
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <span class="eyebrow">
+
+                04 / LEARNING ARCHITECTURE
+
+            </span>
+
+
+            <h2>Comparative Classification Models</h2>
+
+
+            <p>
+
+                Three existing machine learning models
+                and one proposed sparse visual learning
+                architecture for tyre condition classification.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="model-grid">
+
+
+            {% for model in models %}
+
+
+            <article class="model-card
+
+                {% if model.short_name == 'SparseMixELM' %}
+
+                proposed-model
+
+                {% endif %}">
+
+
+                <div class="model-top">
+
+
+                    <span class="model-index">
+
+                        0{{ loop.index }}
+
+                    </span>
+
+
+                    <span class="model-type">
+
+                        {{ model.type }}
+
+                    </span>
+
+
+                </div>
+
+
+                <h3>{{ model.short_name }}</h3>
+
+
+                <h4>{{ model.full_name }}</h4>
+
+
+                <p>{{ model.description }}</p>
+
+
+                {% if model.short_name == 'SparseMixELM' %}
+
+
+                <div class="model-pipeline">
+
+                    <span>SMT</span>
+
+                    <span>&rarr;</span>
+
+                    <span>ELM</span>
+
+                </div>
+
+
+                {% else %}
+
+
+                <div class="model-pipeline">
+
+                    <span>SMT Features</span>
+
+                    <span>&rarr;</span>
+
+                    <span>Classifier</span>
+
+                </div>
+
+
+                {% endif %}
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================================
+     SPARSE MIXER TRANSFORMER FEATURE EXTRACTION
+================================================== -->
+
+<section class="section smt-section">
+
+
+    <div class="container smt-layout">
+
+
+        <!-- SMT INFORMATION -->
+
+        <div class="smt-content">
+
+
+            <span class="eyebrow">
+
+                05 / VISUAL FEATURE EXTRACTION
+
+            </span>
+
+
+            <h2>Sparse Mixer Transformer</h2>
+
+
+            <p>
+
+                The planned Sparse Mixer Transformer
+                architecture processes tyre tread images
+                by dividing the input into smaller visual
+                patches. Patch embedding and sparse
+                feature-mixing operations generate compact
+                numerical representations of the tyre surface.
+
+            </p>
+
+
+            <p>
+
+                The extracted visual representations will
+                be supplied to Quadratic Discriminant Analysis,
+                Nearest Centroid, Gaussian Process and the
+                proposed SparseMixELM classification model.
+
+            </p>
+
+
+            <div class="smt-details">
+
+
+                <div>
+
+                    <strong>
+
+                        {{ image_width }} × {{ image_height }}
+
+                    </strong>
+
+                    <small>Input Image Resolution</small>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+
+                        {{ patch_size }} × {{ patch_size }}
+
+                    </strong>
+
+                    <small>Patch Resolution</small>
+
+                </div>
+
+
+                <div>
+
+                    <strong>{{ patch_count }}</strong>
+
+                    <small>Image Patches</small>
+
+                </div>
+
+
+                <div>
+
+                    <strong>{{ feature_dim }}</strong>
+
+                    <small>Planned Feature Dimensions</small>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- CSS ANIMATED SMT ARCHITECTURE -->
+
+        <div class="smt-visual">
+
+
+            <div class="smt-visual-header">
+
+                <span>SPARSE VISUAL REPRESENTATION</span>
+
+                <span>SMT / CONCEPT</span>
+
+            </div>
+
+
+            <div class="patch-architecture">
+
+
+                <!-- CONCEPTUAL VISUAL PATCHES -->
+
+                <div class="patch-grid">
+
+
+                    {% for i in range(64) %}
+
+
+                    <span class="patch
+
+                        {% if i % 7 == 0 or i % 11 == 0 %}
+
+                        active-patch
+
+                        {% endif %}">
+
+                    </span>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+                <div class="architecture-arrow">
+
+                    &rarr;
+
+                </div>
+
+
+                <!-- CONCEPTUAL FEATURE REPRESENTATION -->
+
+                <div class="feature-bars">
+
+
+                    {% for height in [
+
+                        32, 74, 45, 90,
+
+                        60, 38, 82, 54
+
+                    ] %}
+
+
+                    <span style="--bar-height: {{ height }}%;">
+
+                    </span>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+            </div>
+
+
+            <div class="smt-visual-labels">
+
+                <span>Image Patches</span>
+
+                <span>Sparse Features</span>
+
+            </div>
+
+
+            <p class="section-footnote">
+
+                Conceptual architecture animation.
+                Actual extracted feature distributions
+                and feature heatmaps will be generated
+                using Plotly following implementation.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================================
+     PROPOSED RESEARCH METHODOLOGY
+================================================== -->
+
+<section id="methodology"
+         class="section methodology-section">
+
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <span class="eyebrow">
+
+                06 / PROPOSED METHODOLOGY
+
+            </span>
+
+
+            <h2>From Image to Condition Inference</h2>
+
+
+            <p>
+
+                A systematic image classification framework
+                integrating image preprocessing, dataset
+                partitioning, sparse feature extraction,
+                model training and condition prediction.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="methodology-flow">
+
+
+            {% for step in methodology %}
+
+
+            <article class="flow-step">
+
+
+                <span>{{ step.number }}</span>
+
+
+                <h3>{{ step.title }}</h3>
+
+
+                <p>{{ step.description }}</p>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================================
+     AUTOMOTIVE APPLICATION AND VIDEO
+================================================== -->
+
+<section class="section automotive-application">
+
+
+    <div class="container application-layout">
+
+
+        <!-- APPLICATION INFORMATION -->
+
+        <div class="application-content">
+
+
+            <span class="eyebrow">
+
+                07 / REAL-WORLD APPLICATION
+
+            </span>
+
+
+            <h2>
+
+                Precision begins
+
+                <br>
+
+                at the <span>surface.</span>
+
+            </h2>
+
+
+            <p>
+
+                Image-based tyre condition monitoring can
+                provide analytical assistance to fleet
+                operators, automotive maintenance professionals,
+                transportation organizations and vehicle
+                inspection teams.
+
+            </p>
+
+
+            <div class="application-feature">
+
+
+                <span>01</span>
+
+
+                <div>
+
+                    <h3>Fleet Condition Monitoring</h3>
+
+                    <p>
+
+                        Identify tyre condition categories
+                        using vehicle inspection images.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="application-feature">
+
+
+                <span>02</span>
+
+
+                <div>
+
+                    <h3>Wear Pattern Observation</h3>
+
+                    <p>
+
+                        Investigate tyre surface texture,
+                        tread patterns and visual features.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="application-feature">
+
+
+                <span>03</span>
+
+
+                <div>
+
+                    <h3>Maintenance Inferences</h3>
+
+                    <p>
+
+                        Support inspection scheduling and
+                        condition-based maintenance planning.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="application-feature">
+
+
+                <span>04</span>
+
+
+                <div>
+
+                    <h3>Transportation Research</h3>
+
+                    <p>
+
+                        Evaluate computer vision and machine
+                        learning classification techniques.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- PROFESSIONAL AUTOMOTIVE VIDEO -->
+
+        <div class="application-video-card">
+
+
+            <div class="application-video-header">
+
+
+                <span>
+
+                    <i class="laboratory-status"></i>
+
+                    AUTOMOTIVE WORKSHOP
+
+                </span>
+
+
+                <span>MEDIA / 02</span>
+
+
+            </div>
+
+
+            <div class="application-video-screen">
+
+
+                {% if media.maintenance_video %}
+
+
+                <video autoplay
+                       muted
+                       loop
+                       controls
+                       playsinline
+                       preload="metadata"
+
+                       {% if media.hero_image %}
+
+                       poster="{{ url_for(
+                           'static',
+                           filename='images/tyre_hero.jpg'
+                       ) }}"
+
+                       {% endif %}>
+
+                    <source src="{{ url_for(
+                        'static',
+                        filename='videos/tyre_service.mp4'
+                    ) }}"
+                    type="video/mp4">
+
+                    Your browser does not support
+                    video playback.
+
+                </video>
+
+
+                {% elif media.hero_image %}
+
+
+                <img src="{{ url_for(
+                    'static',
+                    filename='images/tyre_hero.jpg'
+                ) }}"
+
+                alt="Automotive tyre surface">
+
+
+                {% elif media.new_image %}
+
+
+                <img src="{{ url_for(
+                    'dataset_preview',
+                    class_name='NEW'
+                ) }}"
+
+                alt="Tyre condition dataset sample">
+
+
+                {% else %}
+
+
+                <div class="video-placeholder">
+
+
+                    <div class="css-tyre"></div>
+
+
+                    <p>Automotive Research Media</p>
+
+
+                    <small>
+
+                        Add tyre_service.mp4 to static/videos.
+
+                    </small>
+
+
+                </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+            <div class="application-video-footer">
+
+
+                <div>
+
+
+                    <small>AUTOMOTIVE APPLICATION</small>
+
+
+                    <strong>
+
+
+                        {% if media.maintenance_video %}
+
+                        Professional Tyre Servicing
+
+                        {% else %}
+
+                        Tyre Surface Observation
+
+                        {% endif %}
+
+
+                    </strong>
+
+
+                </div>
+
+
+                <span>FIG. 02</span>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================================
+     PROPOSED SPARSEMIXELM MODEL
+================================================== -->
+
+<section class="section smt-section">
+
+
+    <div class="container smt-layout">
+
+
+        <!-- PROPOSED MODEL INFORMATION -->
+
+        <div class="smt-content">
+
+
+            <span class="eyebrow">
+
+                08 / PROPOSED RESEARCH MODEL
+
+            </span>
+
+
+            <h2>SparseMixELM</h2>
+
+
+            <p>
+
+                SparseMixELM is the proposed image
+                classification architecture designed
+                to integrate Sparse Mixer Transformer
+                visual representations with Extreme
+                Learning Machine classification.
+
+            </p>
+
+
+            <p>
+
+                The Sparse Mixer Transformer will generate
+                compact numerical feature vectors from
+                preprocessed tyre tread images.
+
+                The Extreme Learning Machine component
+                will transform these extracted features
+                through a hidden layer and determine the
+                output weights using regularized numerical
+                learning.
+
+            </p>
+
+
+            <p>
+
+                The resulting classification framework
+                will distinguish between NEW, SERVICEABLE
+                and UNUSABLE tyre condition categories.
+
+            </p>
+
+
+            <div class="research-note">
+
+
+                <strong>Proposed Learning Objective</strong>
+
+
+                <p>
+
+                    To investigate the effectiveness of
+                    sparse visual representations and
+                    Extreme Learning Machine classification
+                    for vehicle fleet tyre condition monitoring.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- PROPOSED ARCHITECTURE REPRESENTATION -->
+
+        <div class="smt-visual">
+
+
+            <div class="smt-visual-header">
+
+                <span>PROPOSED CLASSIFICATION FRAMEWORK</span>
+
+                <span>ELM / CONCEPT</span>
+
+            </div>
+
+
+            <div class="methodology-flow"
+
+                 style="
+                    grid-template-columns: 1fr;
+                    gap: 12px;
+                    margin-top: 25px;
+                 ">
+
+
+                <article class="flow-step"
+                         style="padding: 15px;">
+
+
+                    <h3>01 — Input Image</h3>
+
+
+                    <p>
+
+                        Preprocessed tyre tread RGB image
+
+                    </p>
+
+
+                </article>
+
+
+                <div class="architecture-arrow"
+                     style="text-align: center;">
+
+                    &darr;
+
+                </div>
+
+
+                <article class="flow-step"
+                         style="padding: 15px;">
+
+
+                    <h3>02 — SMT Feature Extraction</h3>
+
+
+                    <p>
+
+                        {{ feature_dim }}-dimensional planned
+                        sparse visual representation
+
+                    </p>
+
+
+                </article>
+
+
+                <div class="architecture-arrow"
+                     style="text-align: center;">
+
+                    &darr;
+
+                </div>
+
+
+                <article class="flow-step"
+                         style="padding: 15px;">
+
+
+                    <h3>03 — Extreme Learning Machine</h3>
+
+
+                    <p>
+
+                        Hidden-layer transformation and
+                        output-weight estimation
+
+                    </p>
+
+
+                </article>
+
+
+                <div class="architecture-arrow"
+                     style="text-align: center;">
+
+                    &darr;
+
+                </div>
+
+
+                <article class="flow-step"
+                         style="padding: 15px;">
+
+
+                    <h3>04 — Condition Classification</h3>
+
+
+                    <p>
+
+                        NEW · SERVICEABLE · UNUSABLE
+
+                    </p>
+
+
+                </article>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================================
+     ADMINISTRATOR AND FLEET USER APPLICATION PORTAL
+================================================== -->
+
+<section class="section access-section"
+         id="portal">
+
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <span class="eyebrow">
+
+                09 / RESEARCH APPLICATION PORTAL
+
+            </span>
+
+
+            <h2>Access the Research Platform</h2>
+
+
+            <p>
+
+                Dedicated application environments for
+                administrators and registered vehicle
+                fleet users.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="access-grid">
+
+
+            <!-- ======================================
+                 ADMINISTRATOR PORTAL
+            ======================================= -->
+
+            <article class="access-card admin-access">
+
+
+                <span class="access-number">
+
+                    A / 01
+
+                </span>
+
+
+                <h3>Administrator</h3>
+
+
+                <p>
+
+                    Manage fleet user accounts, analyze
+                    tyre image datasets, perform image
+                    preprocessing, extract sparse visual
+                    features, train models and compare
+                    classification performance.
+
+                </p>
+
+
+                <div class="application-list">
+
+
+                    <div>
+
+                        <span>01</span>
+
+                        Manage Users
+
+                    </div>
+
+
+                    <div>
+
+                        <span>02</span>
+
+                        Dataset Overview
+
+                    </div>
+
+
+                    <div>
+
+                        <span>03</span>
+
+                        Image Preprocessing
+
+                    </div>
+
+
+                    <div>
+
+                        <span>04</span>
+
+                        SMT Feature Extraction
+
+                    </div>
+
+
+                    <div>
+
+                        <span>05</span>
+
+                        Train-Test Split
+
+                    </div>
+
+
+                    <div>
+
+                        <span>06</span>
+
+                        Model Training
+
+                    </div>
+
+
+                    <div>
+
+                        <span>07</span>
+
+                        Model Comparison
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ADMIN LOGIN / DASHBOARD BUTTON -->
+
+                <div class="access-buttons"
+                     style="margin-top: 25px;">
+
+
+                    {% if g.account %}
+
+
+                        {% if g.account.role == 'admin' %}
+
+
+                        <a href="{{ url_for(
+                            'admin.dashboard'
+                        ) }}"
+                           class="btn btn-primary">
+
+                            Admin Dashboard &rarr;
+
+                        </a>
+
+
+                        {% else %}
+
+
+                        <span class="section-footnote"
+                              style="margin-top: 0;">
+
+                            Administrator access requires
+                            a separate administrator account.
+
+                        </span>
+
+
+                        {% endif %}
+
+
+                    {% else %}
+
+
+                        <a href="{{ url_for(
+                            'auth.login',
+                            role='admin'
+                        ) }}"
+                           class="btn btn-primary">
+
+                            Admin Login &rarr;
+
+                        </a>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+            </article>
+
+
+            <!-- ======================================
+                 FLEET USER PORTAL
+            ======================================= -->
+
+            <article class="access-card user-access">
+
+
+                <span class="access-number">
+
+                    U / 02
+
+                </span>
+
+
+                <h3>Fleet User</h3>
+
+
+                <p>
+
+                    Upload tyre tread images, obtain condition
+                    predictions, review previous inspection
+                    records and access condition-based
+                    maintenance inferences.
+
+                </p>
+
+
+                <div class="application-list">
+
+
+                    <div>
+
+                        <span>01</span>
+
+                        Tyre Condition Prediction
+
+                    </div>
+
+
+                    <div>
+
+                        <span>02</span>
+
+                        Prediction History
+
+                    </div>
+
+
+                    <div>
+
+                        <span>03</span>
+
+                        Maintenance Inferences
+
+                    </div>
+
+
+                    <div>
+
+                        <span>04</span>
+
+                        User Profile
+
+                    </div>
+
+
+                    <div>
+
+                        <span>05</span>
+
+                        Secure Account Access
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- USER LOGIN / REGISTRATION BUTTONS -->
+
+                <div class="access-buttons"
+                     style="margin-top: 25px;">
+
+
+                    {% if g.account %}
+
+
+                        {% if g.account.role == 'user' %}
+
+
+                        <a href="{{ url_for(
+                            'user.dashboard'
+                        ) }}"
+                           class="btn btn-primary">
+
+                            User Dashboard &rarr;
+
+                        </a>
+
+
+                        <a href="{{ url_for(
+                            'user.profile'
+                        ) }}"
+                           class="btn btn-outline">
+
+                            My Profile
+
+                        </a>
+
+
+                        {% else %}
+
+
+                        <span class="section-footnote"
+                              style="margin-top: 0;">
+
+                            Fleet user access requires
+                            a registered user account.
+
+                        </span>
+
+
+                        {% endif %}
+
+
+                    {% else %}
+
+
+                        <a href="{{ url_for(
+                            'auth.login',
+                            role='user'
+                        ) }}"
+                           class="btn btn-primary">
+
+                            User Login
+
+                        </a>
+
+
+                        <a href="{{ url_for(
+                            'auth.register'
+                        ) }}"
+                           class="btn btn-outline">
+
+                            Create Account
+
+                        </a>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+            </article>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================================
+     RESEARCH TECHNOLOGIES
+================================================== -->
+
+<section class="research-statistics">
+
+
+    <div class="container statistics-layout">
+
+
+        <div class="stat-item">
+
+
+            <strong style="font-size: 24px;">
+
+                Flask
+
+            </strong>
+
+
+            <div>
+
+                <h3>Backend</h3>
+
+                <p>Python Web Framework</p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="stat-item">
+
+
+            <strong style="font-size: 24px;">
+
+                LMDB
+
+            </strong>
+
+
+            <div>
+
+                <h3>Database</h3>
+
+                <p>Key-Value Storage</p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="stat-item">
+
+
+            <strong style="font-size: 24px;">
+
+                OpenCV
+
+            </strong>
+
+
+            <div>
+
+                <h3>Image Processing</h3>
+
+                <p>Computer Vision</p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="stat-item">
+
+
+            <strong style="font-size: 24px;">
+
+                Plotly
+
+            </strong>
+
+
+            <div>
+
+                <h3>Visualization</h3>
+
+                <p>Research Analytics</p>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================================
+     MULTIMEDIA REFERENCES
+================================================== -->
+
+{% if media.hero_video
+      or media.hero_image
+      or media.maintenance_video
+      or media.maintenance_gif %}
+
+
+<section class="media-credits">
+
+
+    <div class="container">
+
+
+        <details>
+
+
+            <summary>
+
+                Automotive Multimedia References
+
+            </summary>
+
+
+            <p>
+
+                Suggested tyre tread footage:
+
+                <a href="https://www.pexels.com/video/5302693/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Tyre Tread Footage
+
+                </a>
+
+            </p>
+
+
+            <p>
+
+                Suggested tyre surface footage:
+
+                <a href="https://www.pexels.com/video/5302701/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Tyre Surface Observation
+
+                </a>
+
+            </p>
+
+
+            <p>
+
+                Suggested automotive servicing footage:
+
+                <a href="https://www.pexels.com/video/8316565/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Professional Tyre Servicing
+
+                </a>
+
+            </p>
+
+
+            <p>
+
+                Suggested multimedia licence:
+
+                <a href="https://www.pexels.com/license/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Pexels License
+
+                </a>
+
+            </p>
+
+
+            <p>
+
+                Multimedia content is intended for illustrative
+                research presentation and is separate from
+                the classification dataset.
+
+            </p>
+
+
+        </details>
+
+
+    </div>
+
+
+</section>
+
+
+{% endif %}

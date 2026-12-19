@@ -1,0 +1,7 @@
+{% extends 'user/base.html' %}
+{% block title %}Maintenance Inferences | TyreTreadVision{% endblock %}
+{% block content %}
+<section class="dashboard-intro"><div><span class="eyebrow">FLEET / MAINTENANCE SUPPORT</span><h1>Maintenance Inferences</h1><p>Condition-based guidance derived from your saved inspections.</p></div></section>
+<section class="dashboard-panel"><h2>Inspection guidance</h2><div class="dashboard-classes">{% for name,desc in [('NEW','Routine physical inspection'),('SERVICEABLE','Measure tread depth and monitor wear'),('UNUSABLE','Urgent professional inspection before further use')] %}<article class="class-summary class-{{ name|lower }}"><h3>{{ name }}</h3><p>{{ desc }}</p></article>{% endfor %}</div><p class="section-footnote">{{ disclaimer }}</p></section>
+<section class="dashboard-panel"><h2>Guidance for saved inspections</h2><div class="inspection-grid">{% for item in history %}<article class="inspection-result"><span class="eyebrow">{{ item.vehicle_id }} / {{ item.position }}</span><h3 class="condition-{{ item.condition|lower }}">{{ item.condition }} — {{ item.guidance_title }}</h3><p>{{ item.guidance }}</p><p class="section-footnote">{{ item.created_at }}</p><a class="btn btn-outline" href="{{ url_for('user.inspection_module',section='prediction',result=item.id) }}">Review inspection</a></article>{% else %}<p>No saved inspections. Run a prediction to receive condition-specific guidance.</p>{% endfor %}</div></section>
+{% endblock %}

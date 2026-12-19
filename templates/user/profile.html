@@ -1,0 +1,101 @@
+{% extends "user/base.html" %}
+
+{% block title %}
+User Profile | TyreTreadVision
+{% endblock %}
+
+
+{% block content %}
+
+
+<section class="dashboard-intro">
+
+    <div>
+
+        <span class="eyebrow">
+            FLEET ACCOUNT / PROFILE
+        </span>
+
+        <h1>My Fleet Profile</h1>
+
+        <p>
+            Personal, professional and vehicle
+            fleet registration information.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="profile-banner">
+
+    <div class="profile-avatar">
+
+        {{ account.full_name[0] | upper }}
+
+    </div>
+
+    <div>
+
+        <h2>{{ account.full_name }}</h2>
+
+        <p>{{ account.designation }}</p>
+
+        <small>{{ account.organization }}</small>
+
+    </div>
+
+    <span class="account-status status-approved">
+
+        Approved Account
+
+    </span>
+
+</section>
+
+
+<section class="dashboard-panel profile-panel">
+
+    <h2>Registered Credentials</h2>
+
+    <div class="profile-grid">
+
+        {% for field in fields %}
+
+        <div class="profile-item">
+
+            <small>{{ field.label }}</small>
+
+            <strong>
+
+                {{ account.get(field.name, 'Not Available') }}
+
+            </strong>
+
+        </div>
+
+        {% endfor %}
+
+
+        <div class="profile-item">
+
+            <small>Account Role</small>
+
+            <strong>{{ account.role | title }}</strong>
+
+        </div>
+
+        <div class="profile-item">
+
+            <small>Account Status</small>
+
+            <strong>{{ account.status | title }}</strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

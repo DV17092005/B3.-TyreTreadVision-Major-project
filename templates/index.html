@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+
+<!-- ============================================
+     PAGE TITLE
+============================================= -->
+
+{% block title %}
+
+TyreTreadVision | Vehicle Fleet Tyre Condition Monitoring
+
+{% endblock %}
+
+
+<!-- ============================================
+     HOMEPAGE STYLESHEETS
+============================================= -->
+
+{% block styles %}
+
+
+<link rel="stylesheet"
+      href="{{ url_for(
+          'static',
+          filename='css/home.css'
+      ) }}">
+
+
+{% endblock %}
+
+
+<!-- ============================================
+     COMPLETE HOMEPAGE CONTENT
+============================================= -->
+
+{% block content %}
+
+
+    {% include "home.html" %}
+
+
+{% endblock %}

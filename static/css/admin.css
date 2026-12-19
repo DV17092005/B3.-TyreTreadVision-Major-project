@@ -1,0 +1,508 @@
+/* =========================================
+   ADMINISTRATION THEME
+========================================= */
+
+.admin-portal {
+    --portal-accent: #A4512D;
+    --portal-sidebar: #D9C9B8;
+    --portal-background: #E3E7ED;
+}
+
+
+/* =========================================
+   USER MANAGEMENT FILTER
+========================================= */
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-form label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #646B75;
+}
+
+.filter-form select {
+    padding: 10px 14px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #C2B7A9;
+    border-radius: 3px;
+
+    color: #343A43;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   USER MANAGEMENT TABLE
+========================================= */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 950px;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+}
+
+.data-table thead {
+    background: #D6C6B4;
+}
+
+.data-table th {
+    text-align: left;
+
+    padding: 14px 12px;
+
+    border-bottom: 2px solid #A4512D;
+
+    font-size: 11px;
+    color: #51463B;
+}
+
+.data-table td {
+    padding: 17px 12px;
+
+    border-bottom: 1px solid #D9DCE0;
+
+    vertical-align: top;
+
+    color: #535A64;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: #EEF0F3;
+}
+
+.data-table tbody tr:hover {
+    background: #E8DED2;
+}
+
+.data-table td strong {
+    color: #343A43;
+}
+
+.data-table td small {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #737982;
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+}
+
+.empty-table {
+    text-align: center;
+
+    padding: 50px !important;
+
+    color: #737982;
+}
+
+
+/* =========================================
+   USER MANAGEMENT OPERATIONS
+========================================= */
+
+.action-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.action-button {
+    padding: 7px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 3px;
+
+    font-size: 10px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.action-button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.approve-button {
+    background: #DCE5F2;
+
+    color: #34547C;
+    border-color: #A5B8D3;
+}
+
+.reject-button {
+    background: #F0DADD;
+
+    color: #943940;
+    border-color: #D6A9AE;
+}
+
+.revoke-button {
+    background: #E4D9F0;
+
+    color: #69528F;
+    border-color: #C6B5DC;
+}
+
+
+/* =========================================
+   DELETE CONFIRMATION
+========================================= */
+
+.delete-details {
+    margin-top: 10px;
+
+    font-size: 11px;
+    color: #943940;
+}
+
+.delete-details summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.delete-details form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    padding: 10px 0;
+}
+
+.delete-details label {
+    font-size: 10px;
+}
+/* =========================================
+   RESEARCH MODULE GUI
+========================================= */
+
+.research-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 25px;
+    margin-bottom: 28px;
+
+    background: #E4D6C6;
+
+    border: 1px solid #C4AE96;
+    border-left: 5px solid #A4512D;
+}
+
+.research-control h2 {
+    font-size: 23px;
+    color: #343A43;
+}
+
+.research-control p {
+    font-size: 13px;
+    color: #655D55;
+    margin-top: 8px;
+}
+
+.research-control .eyebrow {
+    margin-bottom: 6px;
+}
+
+
+/* RESEARCH INFORMATION */
+
+.research-notice {
+    padding: 22px;
+    margin-bottom: 25px;
+
+    background: #DFE6F0;
+
+    border: 1px solid #B4C3D8;
+    border-left: 4px solid #547DB7;
+}
+
+.research-notice h3 {
+    font-size: 17px;
+    color: #34547C;
+    margin-bottom: 10px;
+}
+
+.research-notice p {
+    font-size: 13px;
+    color: #53657D;
+    overflow-wrap: anywhere;
+}
+
+.research-notice form {
+    margin-top: 15px;
+}
+
+
+/* DATASET IMAGE GALLERY */
+
+.research-image-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.research-comparison-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.research-image-card {
+    background: #F8F5EF;
+
+    border: 1px solid #C4B8AB;
+    border-radius: 5px;
+
+    overflow: hidden;
+}
+
+.research-image-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 16px;
+
+    background: #DCCAB6;
+}
+
+.research-image-header strong {
+    color: #854323;
+    font-size: 14px;
+}
+
+.research-image-header span {
+    font-size: 11px;
+    color: #6B6258;
+}
+
+.research-image-card img {
+    width: 100%;
+    height: 250px;
+
+    object-fit: contain;
+
+    background: #D3D8DF;
+}
+
+.research-image-footer {
+    padding: 13px;
+
+    color: #646B75;
+    font-size: 12px;
+}
+
+.research-image-pair {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    padding: 12px;
+}
+
+.research-image-pair img {
+    height: 210px;
+}
+
+.research-image-pair figcaption {
+    padding: 10px;
+
+    background: #E2D6C8;
+    color: #51463B;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-align: center;
+}
+
+
+/* PLOTLY CHARTS */
+
+.research-chart-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.research-chart {
+    background: #F8F5EF;
+
+    border: 1px solid #C4B8AB;
+
+    border-radius: 5px;
+    overflow: hidden;
+
+    min-width: 0;
+}
+
+.research-chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 17px;
+
+    background: #E3D6C7;
+}
+
+.research-chart-header h3 {
+    color: #343A43;
+    font-size: 14px;
+}
+
+.research-chart-header span {
+    color: #7964AF;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.research-chart img {
+    width: 100%;
+    height: auto;
+}
+
+.research-chart-footer {
+    padding: 14px;
+    border-top: 1px solid #D2C8BD;
+}
+
+
+/* RESEARCH RESULT TABLE */
+
+.research-table {
+    min-width: 650px;
+    margin-top: 20px;
+}
+
+.research-table td {
+    overflow-wrap: anywhere;
+}
+
+
+/* MODEL TRAINING STATUS */
+
+.training-success {
+    color: #34547C;
+    font-weight: 750;
+}
+
+.training-failed {
+    color: #B84B55;
+    font-weight: 750;
+}
+
+
+/* RESPONSIVE RESEARCH WORKSPACE */
+
+@media (max-width: 1250px) {
+
+    .research-comparison-grid,
+    .research-chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 950px) {
+
+    .research-image-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .research-image-grid,
+    .research-image-pair {
+        grid-template-columns: 1fr;
+    }
+
+    .research-control {
+        padding: 18px;
+    }
+}
+/* =========================================
+   MODEL PERFORMANCE CARDS
+========================================= */
+
+.research-score {
+
+    padding: 20px 15px;
+
+    margin-bottom: 18px;
+
+    background: #E0E7F0;
+
+    border-left: 4px solid #547DB7;
+
+}
+
+.research-score small {
+
+    display: block;
+
+    color: #53657D;
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    letter-spacing: 1px;
+
+}
+
+.research-score strong {
+
+    display: block;
+
+    margin-top: 7px;
+
+    color: #41638E;
+
+    font-size: 34px;
+
+    font-weight: 800;
+
+}

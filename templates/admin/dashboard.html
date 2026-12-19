@@ -1,0 +1,237 @@
+{% extends "admin/base.html" %}
+
+{% block title %}
+Admin Dashboard | TyreTreadVision
+{% endblock %}
+
+
+{% block content %}
+
+
+<section class="dashboard-intro">
+
+    <div>
+
+        <span class="eyebrow">
+
+            ADMINISTRATION / RESEARCH CONTROL
+
+        </span>
+
+        <h1>Research Control Centre</h1>
+
+        <p>
+
+            Manage fleet accounts, image datasets,
+            feature extraction and classification research.
+
+        </p>
+
+    </div>
+
+    <div class="dashboard-emblem">
+
+        <strong>SMT</strong>
+
+        <small>VISUAL RESEARCH SYSTEM</small>
+
+    </div>
+
+</section>
+
+
+<!-- LIVE USER STATISTICS -->
+
+<section class="dashboard-metrics">
+
+    <article class="metric-card metric-blue">
+
+        <small>TOTAL FLEET USERS</small>
+
+        <strong>{{ statistics.total }}</strong>
+
+        <span>Registered Accounts</span>
+
+    </article>
+
+
+    <article class="metric-card metric-violet">
+
+        <small>APPROVED USERS</small>
+
+        <strong>{{ statistics.approved }}</strong>
+
+        <span>Authorized Accounts</span>
+
+    </article>
+
+
+    <article class="metric-card metric-amber">
+
+        <small>PENDING USERS</small>
+
+        <strong>{{ statistics.pending }}</strong>
+
+        <span>Awaiting Approval</span>
+
+    </article>
+
+
+    <article class="metric-card metric-coral">
+
+        <small>TARGET CLASSES</small>
+
+        <strong>03</strong>
+
+        <span>Image Categories</span>
+
+    </article>
+
+</section>
+
+
+<!-- ADMIN OPERATIONS -->
+
+<section class="dashboard-management-banner">
+
+    <div>
+
+        <span class="eyebrow">
+            ACCOUNT ADMINISTRATION
+        </span>
+
+        <h2>Manage Registered Fleet Users</h2>
+
+        <p>
+            Review registrations, approve accounts
+            and manage access permissions.
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('admin.manage_users') }}"
+       class="btn btn-primary">
+
+        Manage Users &rarr;
+
+    </a>
+
+</section>
+
+
+<!-- RESEARCH PIPELINE -->
+
+<section class="dashboard-section">
+
+    <div class="dashboard-section-heading">
+
+        <span class="eyebrow">
+            MACHINE LEARNING WORKFLOW
+        </span>
+
+        <h2>Research Pipeline</h2>
+
+        <p>
+            Sequential stages of the tyre image
+            classification research framework.
+        </p>
+
+    </div>
+
+
+    <div class="pipeline-grid">
+
+        {% for key, module in research_modules.items() %}
+
+        <article class="pipeline-card">
+
+            <div class="pipeline-top">
+
+                <span class="pipeline-number">
+
+                    0{{ loop.index }}
+
+                </span>
+
+                <span class="module-status">
+
+                    Available
+
+                </span>
+
+            </div>
+
+            <h3>{{ module.title }}</h3>
+
+            <p>{{ module.description }}</p>
+
+            <a href="{{ url_for(
+                'admin.research_module',
+                section=key
+            ) }}">
+
+                Open Module &rarr;
+
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- TARGET CLASSES -->
+
+<section class="dashboard-section">
+
+    <div class="dashboard-section-heading">
+
+        <span class="eyebrow">CLASSIFICATION TARGET</span>
+
+        <h2>Tyre Condition Categories</h2>
+
+    </div>
+
+
+    <div class="dashboard-classes">
+
+        <article class="class-summary class-new">
+
+            <span>CLASS 00</span>
+
+            <h3>NEW</h3>
+
+            <p>New condition category</p>
+
+        </article>
+
+
+        <article class="class-summary class-serviceable">
+
+            <span>CLASS 01</span>
+
+            <h3>SERVICEABLE</h3>
+
+            <p>Serviceable condition category</p>
+
+        </article>
+
+
+        <article class="class-summary class-unusable">
+
+            <span>CLASS 02</span>
+
+            <h3>UNUSABLE</h3>
+
+            <p>Unusable condition category</p>
+
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}

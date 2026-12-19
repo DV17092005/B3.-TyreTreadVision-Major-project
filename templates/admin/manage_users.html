@@ -1,0 +1,334 @@
+{% extends "admin/base.html" %}
+
+{% block title %}
+Manage Users | TyreTreadVision
+{% endblock %}
+
+
+{% block content %}
+
+<section class="dashboard-intro">
+
+    <div>
+
+        <span class="eyebrow">
+            ADMINISTRATION / USER MANAGEMENT
+        </span>
+
+        <h1>Manage Fleet Users</h1>
+
+        <p>
+            Review account credentials and control
+            access to the tyre inspection platform.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-metrics">
+
+    <article class="metric-card metric-blue">
+
+        <small>TOTAL USERS</small>
+
+        <strong>{{ statistics.total }}</strong>
+
+    </article>
+
+
+    <article class="metric-card metric-violet">
+
+        <small>APPROVED</small>
+
+        <strong>{{ statistics.approved }}</strong>
+
+    </article>
+
+
+    <article class="metric-card metric-amber">
+
+        <small>PENDING</small>
+
+        <strong>{{ statistics.pending }}</strong>
+
+    </article>
+
+
+    <article class="metric-card metric-coral">
+
+        <small>REJECTED / REVOKED</small>
+
+        <strong>
+
+            {{ statistics.rejected + statistics.revoked }}
+
+        </strong>
+
+    </article>
+
+</section>
+
+
+<section class="dashboard-panel">
+
+
+    <div class="panel-toolbar">
+
+        <div>
+
+            <h2>Registered Accounts</h2>
+
+            <small>
+                {{ users | length }} account(s) displayed
+            </small>
+
+        </div>
+
+
+        <form method="GET"
+              action="{{ url_for('admin.manage_users') }}"
+              class="filter-form">
+
+            <label for="status-filter">
+                Account Status
+            </label>
+
+            <select name="status"
+                    id="status-filter">
+
+                {% for status in [
+                    'all',
+                    'pending',
+                    'approved',
+                    'rejected',
+                    'revoked'
+                ] %}
+
+                <option value="{{ status }}"
+
+                    {% if selected_status == status %}
+                    selected
+                    {% endif %}>
+
+                    {{ status | title }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                Filter
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="data-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Fleet User</th>
+
+                    <th>Organization</th>
+
+                    <th>Designation</th>
+
+                    <th>Fleet Size</th>
+
+                    <th>Vehicle Type</th>
+
+                    <th>Status</th>
+
+                    <th>Operations</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for user in users %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>{{ user.full_name }}</strong>
+
+                        <small>{{ user.email }}</small>
+
+                        <small>{{ user.mobile }}</small>
+
+                    </td>
+
+                    <td>{{ user.organization }}</td>
+
+                    <td>{{ user.designation }}</td>
+
+                    <td>{{ user.fleet_size }}</td>
+
+                    <td>{{ user.vehicle_type }}</td>
+
+                    <td>
+
+                        <span class="account-status
+                                     status-{{ user.status }}">
+
+                            {{ user.status | title }}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <form method="POST"
+                              action="{{ url_for('admin.user_action') }}"
+                              class="action-form">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <input type="hidden"
+                                   name="email"
+                                   value="{{ user.email }}">
+
+
+                            {% if user.status != 'approved' %}
+
+                            <button name="action"
+                                    value="approve"
+                                    class="action-button approve-button">
+
+                                Approve
+
+                            </button>
+
+                            {% endif %}
+
+
+                            {% if user.status == 'pending' %}
+
+                            <button name="action"
+                                    value="reject"
+                                    class="action-button reject-button">
+
+                                Reject
+
+                            </button>
+
+                            {% endif %}
+
+
+                            {% if user.status == 'approved' %}
+
+                            <button name="action"
+                                    value="revoke"
+                                    class="action-button revoke-button">
+
+                                Revoke
+
+                            </button>
+
+                            {% endif %}
+
+
+                            {% if user.status in ['rejected', 'revoked'] %}
+
+                            <button name="action"
+                                    value="pending"
+                                    class="action-button revoke-button">
+
+                                Reset Pending
+
+                            </button>
+
+                            {% endif %}
+
+                        </form>
+
+
+                        <!-- DELETE CONFIRMATION WITHOUT JS -->
+
+                        <details class="delete-details">
+
+                            <summary>Delete Account</summary>
+
+                            <form method="POST"
+                                  action="{{ url_for('admin.user_action') }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <input type="hidden"
+                                       name="email"
+                                       value="{{ user.email }}">
+
+                                <label>
+
+                                    <input type="checkbox"
+                                           name="confirm_delete"
+                                           value="yes"
+                                           required>
+
+                                    Confirm permanent deletion
+
+                                </label>
+
+                                <button type="submit"
+                                        name="action"
+                                        value="delete"
+                                        class="action-button reject-button">
+
+                                    Delete Permanently
+
+                                </button>
+
+                            </form>
+
+                        </details>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="7"
+                        class="empty-table">
+
+                        No fleet user accounts found.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}
