@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 
@@ -36,7 +37,10 @@ class Config:
 
     DATASET_FOLDER = BASE_DIR / "Dataset"
 
-    DATABASE_FOLDER = BASE_DIR / "database"
+    DATABASE_FOLDER = (
+        Path(os.environ["DATA_DIR"]) if os.environ.get("DATA_DIR")
+        else BASE_DIR / "database"
+    )
 
     MODEL_FOLDER = BASE_DIR / "models"
 

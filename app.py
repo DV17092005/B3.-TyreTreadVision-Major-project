@@ -12,6 +12,7 @@ from datetime import datetime
 from modules.config import Config
 from flask_wtf.csrf import CSRFProtect
 from flask import request
+import os
 
 from modules.database import (
     init_db,
@@ -471,10 +472,10 @@ if __name__ == "__main__":
 
     app.run(
 
-        host="127.0.0.1",
+        host="0.0.0.0",
 
-        port=5000,
+        port=int(os.environ.get("PORT", "5000")),
 
-        debug=True
+        debug=os.environ.get("FLASK_DEBUG", "0") == "1"
 
     )
