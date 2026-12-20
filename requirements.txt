@@ -5,9 +5,12 @@ joblib==1.6.0
 numpy==1.26.4
 Pillow==13.0.0
 opencv-python==4.10.0.84
+scipy==1.15.3
+scikit-learn==1.6.1
 torch==2.16.0
 torchvision==0.29.2
 ultralytics==8.4.249
 pytest==9.2.0
 open-clip-torch==4.3.0
 gunicorn==23.0.0
+plotly==6.5.0
