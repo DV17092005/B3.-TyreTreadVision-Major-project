@@ -6,12 +6,6 @@ from pathlib import Path
 import os
 import tempfile
 import logging
-import torch
-import open_clip
-
-import cv2
-import joblib
-import numpy as np
 from PIL import Image, ImageOps
 
 from modules.config import Config
@@ -47,6 +41,7 @@ class ValidationResult:
 
 @lru_cache(maxsize=1)
 def _load_validator(model_path):
+    import joblib
     path = Path(model_path)
     if not path.is_file():
         raise FileNotFoundError("Tyre validation model is unavailable.")
@@ -64,6 +59,8 @@ def _get_validator():
 
 @lru_cache(maxsize=1)
 def _load_clip_gate():
+    import torch
+    import open_clip
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model, _, preprocess = open_clip.create_model_and_transforms(
         "ViT-B-32",
@@ -124,6 +121,8 @@ def _decode_image(image_path):
 
 
 def _hog_features(image):
+    import cv2
+    import numpy as np
     rgb = np.asarray(image.resize((128, 128)))
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
     hog = cv2.HOGDescriptor(
@@ -190,6 +189,8 @@ def validate_tyre_upload(raw, filename="", mime_type=""):
             return ValidationResult(False, INVALID_IMAGE_MESSAGE)
 
         try:
+            import torch
+            import open_clip
             features = _hog_features(image)
             hog_probability = float(classifier.predict_proba(features)[0, 1])
 

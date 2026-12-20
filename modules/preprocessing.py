@@ -5,14 +5,14 @@ import time
 import os
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-import numpy as np
-import cv2
 from PIL import Image
 from modules.config import Config
 from modules.dataset import require_stage, save_stage, clear_from, source_path, load_rgb_image
 
 
 def preprocess_image(image):
+    import numpy as np
+    import cv2
     rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
     interpolation = cv2.INTER_AREA if rgb.shape[1] >= Config.IMAGE_WIDTH and rgb.shape[0] >= Config.IMAGE_HEIGHT else cv2.INTER_LINEAR
     resized = cv2.resize(rgb, (Config.IMAGE_WIDTH, Config.IMAGE_HEIGHT), interpolation=interpolation)
@@ -30,6 +30,7 @@ def processed_path(record):
 
 
 def load_normalized(record):
+    import numpy as np
     with Image.open(processed_path(record)) as image:
         array = np.asarray(image.convert("RGB"), dtype=np.float32)
     if array.shape != (Config.IMAGE_HEIGHT, Config.IMAGE_WIDTH, 3):
@@ -38,11 +39,14 @@ def load_normalized(record):
 
 
 def relative_histogram(array):
+    import numpy as np
     counts, edges = np.histogram(array, bins=64, range=(0,1))
     return ((edges[:-1]+edges[1:])/2).tolist(), (counts/max(1, counts.sum())).tolist()
 
 
 def preprocess_dataset():
+    import numpy as np
+    import cv2
     dataset = require_stage("dataset")
     originals = dataset["records"]
     if not originals:

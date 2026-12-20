@@ -10,7 +10,7 @@ scikit-learn==1.6.1
 torch==2.16.0
 torchvision==0.29.2
 ultralytics==8.4.249
-pytest==9.2.0
 open-clip-torch==4.3.0
+plotly==7.2.0
 gunicorn==23.0.0
-plotly==6.5.0
+pytest==9.2.0

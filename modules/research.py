@@ -12,10 +12,6 @@ from modules.preprocessing import (
     preprocess_dataset
 )
 
-from modules.visualization import (
-    export_stage_charts
-)
-
 
 # ==================================================
 # RESEARCH STAGE CONFIGURATION
@@ -212,7 +208,7 @@ def generate_research_charts(stage, result):
 
 
     # Generate charts using the visualization module
-
+    from modules.visualization import export_stage_charts
     charts, errors = export_stage_charts(
 
         stage,

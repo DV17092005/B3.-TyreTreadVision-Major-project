@@ -3,15 +3,9 @@ from functools import lru_cache
 from io import BytesIO
 import uuid
 from datetime import datetime, timezone
-import numpy as np
-import torch
-import joblib
 from PIL import Image, ImageOps
 from modules.config import Config
 from modules.dataset import read_stage, require_stage
-from modules.preprocessing import preprocess_image
-from modules.smt import load_smt_model, conventional_features
-from modules.ml_models import model_scores
 
 GUIDANCE = {
     'NEW': ('Routine inspection', 'Check measured tread depth, pressure, sidewalls and any damage before use. Continue the normal fleet inspection schedule.'),
@@ -67,12 +61,14 @@ def models_for_run(data):
 
 @lru_cache(maxsize=2)
 def cached_smt(path, mtime):
+    from modules.smt import load_smt_model
     return load_smt_model(path, device='cpu')
 
 
 @lru_cache(maxsize=8)
 def cached_classifier(path, mtime):
     # Load only locally generated, trusted joblib artifacts.
+    import joblib
     return joblib.load(path)
 
 
@@ -90,6 +86,11 @@ def decode_upload(raw):
 
 
 def predict_image(raw, selected_model, vehicle_id, position):
+    import numpy as np
+    import torch
+    from modules.preprocessing import preprocess_image
+    from modules.smt import conventional_features
+    from modules.ml_models import model_scores
     data = active_training()
     if not data:
         raise ValueError('Administrator must complete model training first.')
