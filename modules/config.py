@@ -37,10 +37,15 @@ class Config:
 
     DATASET_FOLDER = BASE_DIR / "Dataset"
 
-    DATABASE_FOLDER = (
-        Path(os.environ["DATA_DIR"]) if os.environ.get("DATA_DIR")
-        else BASE_DIR / "database"
-    )
+    _configured_data_dir = os.environ.get("DATA_DIR")
+    DATABASE_FOLDER = BASE_DIR / "database"
+    if _configured_data_dir:
+        _data_dir_candidate = Path(_configured_data_dir)
+        try:
+            _data_dir_candidate.mkdir(parents=True, exist_ok=True)
+            DATABASE_FOLDER = _data_dir_candidate
+        except (OSError, PermissionError):
+            DATABASE_FOLDER = BASE_DIR / "database"
 
     MODEL_FOLDER = BASE_DIR / "models"
 
